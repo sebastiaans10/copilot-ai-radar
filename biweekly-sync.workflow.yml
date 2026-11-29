@@ -1,22 +1,31 @@
-name: Biweekly Microsoft Radar Sync
+name: Sync Microsoft Updates & Deploy GitHub Pages
 
 on:
+  push:
+    branches:
+      - main
   schedule:
-    # Ververst automatisch elke 14 dagen om 08:00 UTC
+    # Ververst automatisch elke 14 dagen om 08:00 UTC én zet de bijgewerkte site direct live
     - cron: '0 8 */14 * *'
-  workflow_dispatch: # Handmatig met 1 klik te starten in het Actions-tabblad
+  workflow_dispatch: # Handmatig met 1 klik te starten onder het tabblad 'Actions'
 
+# Minimale read-only repo rechten + officiële GitHub Pages deploy-rechten (0 secrets nodig)
 permissions:
-  contents: write
+  contents: read
+  pages: write
+  id-token: write
 
 concurrency:
-  group: radar-biweekly-sync
+  group: pages-sync-and-deploy
   cancel-in-progress: false
 
 jobs:
-  sync-microsoft-feeds:
-    name: Fetch Official Microsoft RSS & Learn Docs
+  build-and-deploy:
+    name: Sync Official Microsoft Feeds -> Build -> Publish Webapp
     runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
       - name: Checkout repository
@@ -29,22 +38,22 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci || npm install
+        run: npm ci
 
-      - name: Sync official Microsoft updates into public/data/radar-data.json
+      - name: Fetch latest official Microsoft RSS, Roadmap & Learn Docs
         run: npm run sync
 
-      - name: Verify production build
+      - name: Build static production webapp
         run: npm run build
 
-      - name: Commit updated radar-data.json (works in Private & Public repos)
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/radar-data.json
-          if git diff --staged --quiet; then
-            echo "Geen wijzigingen in radar-data.json."
-          else
-            git commit -m "chore(data): biweekly official Microsoft radar sync"
-            git push
-          fi
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: './dist'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
