@@ -1,13 +1,32 @@
 import { useEffect, useRef } from 'react';
-import { Search, X, Sparkles, Bot, Cpu, BookOpen, Layers } from 'lucide-react';
-import { FILTER_CATEGORIES, type FilterCategory } from '../types/radar';
+import {
+  Search,
+  X,
+  Sparkles,
+  Bot,
+  Cpu,
+  Layers,
+  PlusCircle,
+  Rocket,
+  CheckCircle2,
+  Newspaper,
+} from 'lucide-react';
+import {
+  FILTER_BADGE_TYPES,
+  FILTER_CATEGORIES,
+  type FilterBadgeType,
+  type FilterCategory,
+} from '../types/radar';
 
 interface ControlsBarProps {
   selectedCategory: FilterCategory;
   onSelectCategory: (category: FilterCategory) => void;
+  selectedBadgeType: FilterBadgeType;
+  onSelectBadgeType: (badgeType: FilterBadgeType) => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
   categoryCounts: Record<FilterCategory, number>;
+  badgeCounts: Record<FilterBadgeType, number>;
 }
 
 const CATEGORY_ICONS: Record<FilterCategory, React.ComponentType<{ className?: string }>> = {
@@ -15,7 +34,6 @@ const CATEGORY_ICONS: Record<FilterCategory, React.ComponentType<{ className?: s
   'M365 Copilot': Sparkles,
   'Copilot Studio': Bot,
   'Power Platform AI': Cpu,
-  'Microsoft Learn Docs': BookOpen,
 };
 
 const ACTIVE_PILL_STYLES: Record<FilterCategory, string> = {
@@ -26,16 +44,25 @@ const ACTIVE_PILL_STYLES: Record<FilterCategory, string> = {
     'bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-500/50',
   'Power Platform AI':
     'bg-sky-600 text-white border-sky-600 dark:bg-sky-500/20 dark:text-sky-200 dark:border-sky-500/50',
-  'Microsoft Learn Docs':
-    'bg-amber-600 text-white border-amber-600 dark:bg-amber-500/20 dark:text-amber-200 dark:border-amber-500/50',
+};
+
+const BADGE_FILTER_ICONS: Record<FilterBadgeType, React.ComponentType<{ className?: string }> | null> = {
+  'All Statuses': null,
+  'New on Roadmap': PlusCircle,
+  'Rolling out': Rocket,
+  Launched: CheckCircle2,
+  'Official Blog': Newspaper,
 };
 
 export function ControlsBar({
   selectedCategory,
   onSelectCategory,
+  selectedBadgeType,
+  onSelectBadgeType,
   searchQuery,
   onSearchChange,
   categoryCounts,
+  badgeCounts,
 }: ControlsBarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -60,14 +87,14 @@ export function ControlsBar({
   return (
     <section
       aria-label="Filter and search updates"
-      className="sticky top-0 z-20 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/85 dark:bg-zinc-950/85 backdrop-blur-xl"
+      className="sticky top-0 z-20 border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/90 dark:bg-zinc-950/90 backdrop-blur-xl"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3.5">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3.5 space-y-2.5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {/* Category Filter Pills with Live Item Counts */}
+          {/* Primary Product Domain Pills */}
           <div
             role="tablist"
-            aria-label="Update categories"
+            aria-label="Product categories"
             className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar"
           >
             {FILTER_CATEGORIES.map((category) => {
@@ -112,8 +139,8 @@ export function ControlsBar({
               type="search"
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              placeholder="Filter by title, source, or summary…"
-              aria-label="Search updates by title, source, or summary keywords"
+              placeholder="Search roadmap ID, feature, or keyword…"
+              aria-label="Search updates by title, roadmap ID, source, or summary keywords"
               className="w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 pl-9 pr-14 py-1.5 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-indigo-500 dark:focus:border-indigo-400 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 transition"
             />
             {searchQuery ? (
@@ -131,6 +158,35 @@ export function ControlsBar({
               </kbd>
             )}
           </div>
+        </div>
+
+        {/* Secondary Lifecycle Status Filter Row */}
+        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+          <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 mr-1 shrink-0">
+            Lifecycle:
+          </span>
+          {FILTER_BADGE_TYPES.map((badge) => {
+            const Icon = BADGE_FILTER_ICONS[badge];
+            const isActive = selectedBadgeType === badge;
+            const count = badgeCounts[badge] ?? 0;
+
+            return (
+              <button
+                key={badge}
+                type="button"
+                onClick={() => onSelectBadgeType(badge)}
+                className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+                  isActive
+                    ? 'border-indigo-500/50 bg-indigo-500/15 text-indigo-700 dark:text-indigo-200'
+                    : 'border-transparent bg-zinc-200/50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                }`}
+              >
+                {Icon && <Icon className="h-3 w-3" />}
+                <span>{badge}</span>
+                <span className="font-mono text-[10px] opacity-70">({count})</span>
+              </button>
+            );
+          })}
         </div>
       </div>
     </section>

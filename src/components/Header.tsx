@@ -1,5 +1,5 @@
-import { Radar, RefreshCw, Moon, Sun, ShieldCheck } from 'lucide-react';
-import { formatLastRefreshed } from '../lib/dateUtils';
+import { Radar, RefreshCw, Moon, Sun, ShieldCheck, CalendarRange } from 'lucide-react';
+import { formatLastRefreshed, formatWindowRange } from '../lib/dateUtils';
 import type { SyncStatusMetadata } from '../types/radar';
 
 interface HeaderProps {
@@ -15,6 +15,8 @@ export function Header({
   isDark,
   onToggleTheme,
 }: HeaderProps) {
+  const windowLabel = formatWindowRange(syncStatus.windowStartAt, syncStatus.windowEndAt);
+
   return (
     <header className="relative border-b border-zinc-200/80 dark:border-zinc-800/80 bg-white/75 dark:bg-zinc-950/75 backdrop-blur-xl">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
@@ -23,11 +25,11 @@ export function Header({
           <div className="space-y-3 max-w-3xl">
             <div className="inline-flex flex-wrap items-center gap-2 rounded-full border border-indigo-500/25 bg-indigo-500/10 px-3 py-1 text-xs font-medium text-indigo-600 dark:text-indigo-300">
               <Radar className="h-3.5 w-3.5 animate-pulse" />
-              <span>100% Official Microsoft RSS, Roadmap &amp; Learn Docs</span>
+              <span>Unified Microsoft Roadmap &amp; Official Product Blogs</span>
               <span className="opacity-40">·</span>
               <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-300">
                 <ShieldCheck className="h-3.5 w-3.5" />
-                Zero API Keys
+                Strict 14-Day Window
               </span>
             </div>
 
@@ -36,18 +38,29 @@ export function Header({
             </h1>
 
             <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
-              Automated biweekly monitor across official{' '}
-              <span className="text-zinc-900 dark:text-zinc-200 font-medium">Microsoft 365 Copilot</span>,{' '}
-              <span className="text-zinc-900 dark:text-zinc-200 font-medium">Copilot Studio</span>,{' '}
-              <span className="text-zinc-900 dark:text-zinc-200 font-medium">Power Platform AI</span>, and{' '}
-              <span className="text-zinc-900 dark:text-zinc-200 font-medium">Microsoft Learn</span> release documentation.
+              Tracks strictly newly added roadmap features, newly rolling-out/launched releases, and official announcements from the{' '}
+              <span className="text-zinc-900 dark:text-zinc-200 font-medium">last 14 days</span> across{' '}
+              <span className="text-zinc-900 dark:text-zinc-200 font-medium">M365 Copilot</span>,{' '}
+              <span className="text-zinc-900 dark:text-zinc-200 font-medium">Copilot Studio</span>, and{' '}
+              <span className="text-zinc-900 dark:text-zinc-200 font-medium">Power Platform AI</span>.
             </p>
           </div>
 
-          {/* Live Sync Metadata Badge + Theme Switch */}
+          {/* 14-Day Window Badge + Last Refreshed + Theme Switch */}
           <div className="flex flex-wrap items-center gap-2.5 self-start lg:self-end">
+            {windowLabel && !isLoading && (
+              <div
+                className="inline-flex items-center gap-2 rounded-lg border border-indigo-500/25 bg-indigo-500/5 px-3 py-2 text-xs text-indigo-700 dark:text-indigo-300"
+                title="Exact 14-day lookback period of this sync run"
+              >
+                <CalendarRange className="h-3.5 w-3.5 shrink-0" />
+                <span className="opacity-80">14d Window:</span>
+                <span className="font-mono font-medium">{windowLabel}</span>
+              </div>
+            )}
+
             <div
-              className="inline-flex items-center gap-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/90 px-3.5 py-2 text-xs text-zinc-600 dark:text-zinc-300 shadow-2xs"
+              className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-zinc-900/90 px-3.5 py-2 text-xs text-zinc-600 dark:text-zinc-300 shadow-2xs"
               title="Automatically updated every 14 days via GitHub Actions"
             >
               <span className="relative flex h-2 w-2">
@@ -55,7 +68,7 @@ export function Header({
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
               <RefreshCw className={`h-3.5 w-3.5 text-zinc-400 ${isLoading ? 'animate-spin' : ''}`} />
-              <span className="text-zinc-500 dark:text-zinc-400">Last Refreshed:</span>
+              <span className="text-zinc-500 dark:text-zinc-400">Refreshed:</span>
               {isLoading ? (
                 <span className="inline-block h-3.5 w-28 rounded bg-zinc-200 dark:bg-zinc-800 animate-pulse" />
               ) : (

@@ -6,11 +6,17 @@ import { UpdateCard } from './components/UpdateCard';
 import { SkeletonGrid } from './components/SkeletonGrid';
 import { EmptyState } from './components/EmptyState';
 import { useRadarData } from './hooks/useRadarData';
-import { FILTER_CATEGORIES, type FilterCategory } from './types/radar';
+import {
+  FILTER_BADGE_TYPES,
+  FILTER_CATEGORIES,
+  type FilterBadgeType,
+  type FilterCategory,
+} from './types/radar';
 
 export function App() {
   const { updates, syncStatus, isLoading, error } = useRadarData();
   const [selectedCategory, setSelectedCategory] = useState<FilterCategory>('All');
+  const [selectedBadgeType, setSelectedBadgeType] = useState<FilterBadgeType>('All Statuses');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [isDark, setIsDark] = useState<boolean>(true);
 
@@ -31,7 +37,14 @@ export function App() {
     if (!normalizedQuery) return updates;
 
     return updates.filter((item) => {
-      const haystack = [item.title, item.source, item.sourceType, ...item.summary]
+      const haystack = [
+        item.title,
+        item.source,
+        item.roadmapId ?? '',
+        item.availability ?? '',
+        item.badgeType,
+        ...item.summary,
+      ]
         .join(' ')
         .toLowerCase();
       return haystack.includes(normalizedQuery);
@@ -39,30 +52,62 @@ export function App() {
   }, [updates, normalizedQuery]);
 
   const categoryCounts = useMemo(() => {
+    const base =
+      selectedBadgeType === 'All Statuses'
+        ? searchMatchedUpdates
+        : searchMatchedUpdates.filter((u) => u.badgeType === selectedBadgeType);
+
     const counts: Record<FilterCategory, number> = {
-      All: searchMatchedUpdates.length,
+      All: base.length,
       'M365 Copilot': 0,
       'Copilot Studio': 0,
       'Power Platform AI': 0,
-      'Microsoft Learn Docs': 0,
     };
 
-    for (const item of searchMatchedUpdates) {
+    for (const item of base) {
       if (FILTER_CATEGORIES.includes(item.category)) {
         counts[item.category] += 1;
       }
     }
 
     return counts;
-  }, [searchMatchedUpdates]);
+  }, [searchMatchedUpdates, selectedBadgeType]);
+
+  const badgeCounts = useMemo(() => {
+    const base =
+      selectedCategory === 'All'
+        ? searchMatchedUpdates
+        : searchMatchedUpdates.filter((u) => u.category === selectedCategory);
+
+    const counts: Record<FilterBadgeType, number> = {
+      'All Statuses': base.length,
+      'New on Roadmap': 0,
+      'Rolling out': 0,
+      Launched: 0,
+      'Official Blog': 0,
+    };
+
+    for (const item of base) {
+      if (FILTER_BADGE_TYPES.includes(item.badgeType)) {
+        counts[item.badgeType] += 1;
+      }
+    }
+
+    return counts;
+  }, [searchMatchedUpdates, selectedCategory]);
 
   const visibleUpdates = useMemo(() => {
-    if (selectedCategory === 'All') return searchMatchedUpdates;
-    return searchMatchedUpdates.filter((item) => item.category === selectedCategory);
-  }, [searchMatchedUpdates, selectedCategory]);
+    return searchMatchedUpdates.filter((item) => {
+      const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+      const matchesBadge =
+        selectedBadgeType === 'All Statuses' || item.badgeType === selectedBadgeType;
+      return matchesCat && matchesBadge;
+    });
+  }, [searchMatchedUpdates, selectedCategory, selectedBadgeType]);
 
   const handleResetFilters = () => {
     setSelectedCategory('All');
+    setSelectedBadgeType('All Statuses');
     setSearchQuery('');
   };
 
@@ -78,9 +123,12 @@ export function App() {
       <ControlsBar
         selectedCategory={selectedCategory}
         onSelectCategory={setSelectedCategory}
+        selectedBadgeType={selectedBadgeType}
+        onSelectBadgeType={setSelectedBadgeType}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
         categoryCounts={categoryCounts}
+        badgeCounts={badgeCounts}
       />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 lg:px-8 py-8">
@@ -118,10 +166,10 @@ export function App() {
       <footer className="border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-950/60 py-5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-500">
           <span>
-            Copilot &amp; Power Platform AI Radar · 100% Official Microsoft Feeds &amp; Learn Docs (\$0.00)
+            Copilot &amp; Power Platform AI Radar · Unified Microsoft Roadmap &amp; Official Blogs (\$0.00)
           </span>
           <span className="font-mono">
-            Auto-Sync: 0 8 */14 * * · Zero API Keys Required
+            Strict 14-Day Rolling Sync (0 8 */14 * *) · Zero API Keys Required
           </span>
         </div>
       </footer>

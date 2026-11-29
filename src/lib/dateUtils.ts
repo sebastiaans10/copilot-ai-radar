@@ -4,6 +4,11 @@ const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat('en-US', {
   year: 'numeric',
 });
 
+const SHORT_NO_YEAR_FORMATTER = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+});
+
 const FULL_TIMESTAMP_FORMATTER = new Intl.DateTimeFormat('en-US', {
   month: 'short',
   day: 'numeric',
@@ -12,9 +17,6 @@ const FULL_TIMESTAMP_FORMATTER = new Intl.DateTimeFormat('en-US', {
   minute: '2-digit',
 });
 
-/**
- * Formats the Header "Last Refreshed" date (e.g., "Nov 29, 2026, 08:00 AM").
- */
 export function formatLastRefreshed(date: Date | null): string {
   if (!date || Number.isNaN(date.getTime())) {
     return 'Awaiting initial sync';
@@ -22,10 +24,18 @@ export function formatLastRefreshed(date: Date | null): string {
   return FULL_TIMESTAMP_FORMATTER.format(date);
 }
 
-/**
- * Formats an update card's published timestamp with both relative & calendar context
- * (e.g., "2d ago · Nov 27, 2026").
- */
+export function formatWindowRange(start: Date | null, end: Date | null): string | null {
+  if (!start || !end || Number.isNaN(start.getTime()) || Number.isNaN(end.getTime())) {
+    return null;
+  }
+  const sameYear = start.getFullYear() === end.getFullYear();
+  const startStr = sameYear
+    ? SHORT_NO_YEAR_FORMATTER.format(start)
+    : SHORT_DATE_FORMATTER.format(start);
+  const endStr = SHORT_DATE_FORMATTER.format(end);
+  return `${startStr} – ${endStr}`;
+}
+
 export function formatUpdateDate(date: Date): {
   relative: string;
   formatted: string;
@@ -46,11 +56,8 @@ export function formatUpdateDate(date: Date): {
     relative = `${diffHours}h ago`;
   } else if (diffDays === 1) {
     relative = 'Yesterday';
-  } else if (diffDays < 14) {
-    relative = `${diffDays}d ago`;
   } else {
-    const weeks = Math.max(2, Math.floor(diffDays / 7));
-    relative = `${weeks}w ago`;
+    relative = `${Math.max(1, diffDays)}d ago`;
   }
 
   return {
@@ -59,4 +66,3 @@ export function formatUpdateDate(date: Date): {
     full: FULL_TIMESTAMP_FORMATTER.format(date),
   };
 }
-

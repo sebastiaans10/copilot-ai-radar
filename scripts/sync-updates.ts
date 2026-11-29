@@ -1,27 +1,19 @@
 /**
- * Zero-Key Biweekly Microsoft AI & Documentation Sync (`scripts/sync-updates.ts`)
+ * Strict 14-Day Microsoft Roadmap & Official Announcement Sync (`scripts/sync-updates.ts`)
  * ----------------------------------------------------------------------------
  * 100% Free, Zero Service Accounts, Zero API Keys required!
  *
- * Aggregates high-signal official Microsoft updates from the last 14 days across:
- *   1. M365 Copilot:
- *      - Official Microsoft 365 Blog RSS (`microsoft.com/en-us/microsoft-365/blog/feed/`)
- *      - Official Microsoft 365 Copilot Tech Community Blog RSS (`interaction.style=blog`)
- *      - Official Microsoft 365 Roadmap RSS (full-feed scan for Copilot & Agents)
- *   2. Copilot Studio:
- *      - Official Microsoft Power Platform & Copilot Studio Release Planner JSON API
- *      - Official Tech Community & Power Platform Blog announcements on Copilot Studio
- *      - Official Microsoft Learn Copilot Studio documentation & What's New updates
- *   3. Power Platform AI:
- *      - Official Microsoft Power Platform Blog RSS
- *      - Official Microsoft Power Automate Blog RSS
- *      - Official Microsoft Power Apps Blog RSS
- *      (Strictly filtered for AI keywords: Copilot, AI Builder, Generative AI, Agent, Prompt, GPT, MCP)
- *   4. Microsoft Learn Docs:
- *      - Official Microsoft Learn Documentation & Release Notes RSS (`learn.microsoft.com/api/search/rss`)
- *        strictly scoped to official M365 Copilot, Copilot Studio, Power Automate, Power Apps, and AI Builder docs.
- *
- * Output: Writes `public/data/radar-data.json` consumed directly by the static React app.
+ * Looks back STRICTLY 14 days from the exact moment the script runs (`[now - 14d, now]`):
+ *   1. Official Unified Microsoft Roadmap API (`releasecommunications/api/v1/m365`)
+ *      Covers Microsoft 365 Copilot, Microsoft Agent 365, Microsoft Copilot Studio,
+ *      Power Automate, Power Apps, Power Pages, Dataverse & Power Platform Governance:
+ *        - "New on Roadmap": `created` is strictly within `[now - 14d, now]`
+ *        - "Rolling out" / "Launched": `modified` is strictly within `[now - 14d, now]`
+ *          AND `status` is `'Rolling out'` or `'Launched'` (old `In development` items
+ *          that merely had a target date delayed are strictly excluded!).
+ *   2. Official Microsoft Announcement Blogs (RSS)
+ *      Includes ONLY newly published official blog posts whose `pubDate` is strictly
+ *      within `[now - 14d, now]` (generic Microsoft Learn reference manuals are excluded).
  */
 
 import { createHash } from 'node:crypto';
@@ -30,49 +22,46 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Parser from 'rss-parser';
 
-export type UpdateCategory =
-  | 'M365 Copilot'
-  | 'Copilot Studio'
-  | 'Power Platform AI'
-  | 'Microsoft Learn Docs';
+export type UpdateCategory = 'M365 Copilot' | 'Copilot Studio' | 'Power Platform AI';
+
+export type UpdateBadgeType =
+  | 'New on Roadmap'
+  | 'Rolling out'
+  | 'Launched'
+  | 'Official Blog';
 
 export interface StoredRadarItem {
   id: string;
+  roadmapId?: string;
   title: string;
   url: string;
+  moreInfoUrl?: string;
   source: string;
-  sourceType: 'Official Blog' | 'Roadmap' | 'Microsoft Learn';
+  badgeType: UpdateBadgeType;
+  roadmapStatus?: string; // e.g., "In development" | "Rolling out" | "Launched"
+  availability?: string; // e.g., "Preview: Dec CY2026 · GA: Mar CY2027"
   category: UpdateCategory;
-  publishedAt: string; // ISO-8601 timestamp
+  publishedAt: string; // ISO-8601 timestamp (within strict [windowStart, windowEnd])
   summary: string[]; // 2 concise bullet points
 }
 
 export interface RadarDataPayload {
   lastRefreshedAt: string;
+  windowStartAt: string;
+  windowEndAt: string;
   lookbackDays: number;
   itemsSynced: number;
   updates: StoredRadarItem[];
-}
-
-interface FeedSourceConfig {
-  name: string;
-  url: string;
-  sourceType: 'Official Blog' | 'Roadmap' | 'Microsoft Learn';
-  defaultCategory: UpdateCategory;
-  keywordsFilter?: readonly string[];
-  detectCopilotStudio?: boolean;
-  /** Applied AFTER date + keyword filtering so large feeds (like Roadmap) are never truncated early */
-  maxMatchedItems?: number;
 }
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const OUTPUT_JSON_PATH = resolve(__dirname, '../public/data/radar-data.json');
 
-const PRIMARY_LOOKBACK_DAYS = 14;
-const FALLBACK_LOOKBACK_DAYS = 30;
+// STRICT 14-day rolling window from the exact run timestamp (no 30-day fallback!)
+const STRICT_LOOKBACK_DAYS = 14;
 
-const AI_KEYWORDS = [
+const AI_AND_COPILOT_KEYWORDS = [
   'Copilot',
   'Copilot Studio',
   'AI Builder',
@@ -93,135 +82,7 @@ const COPILOT_STUDIO_KEYWORDS = [
   'Custom Engine Agent',
   'Declarative Agent',
   'Agent Flow',
-  'Microsoft Copilot harness',
 ] as const;
-
-/**
- * Allowed Microsoft Learn URL path prefixes so generic hub homepages or unrelated
- * products (like Partner Center or bare /graph/) are excluded.
- */
-const ALLOWED_LEARN_PATH_PREFIXES = [
-  '/en-us/microsoft-copilot-studio/',
-  '/en-us/microsoft-365-copilot/',
-  '/en-us/microsoft-365/copilot/',
-  '/en-us/copilot/',
-  '/en-us/power-automate/',
-  '/en-us/power-apps/',
-  '/en-us/power-platform/',
-  '/en-us/ai-builder/',
-] as const;
-
-/**
- * 100% Public, Key-Free Official Microsoft RSS & Documentation Feeds
- */
-const OFFICIAL_MICROSOFT_FEEDS: FeedSourceConfig[] = [
-  // --- 1. Flagship Official Microsoft Blogs ---
-  {
-    name: 'Microsoft 365 Official Blog',
-    url: 'https://www.microsoft.com/en-us/microsoft-365/blog/feed/',
-    sourceType: 'Official Blog',
-    defaultCategory: 'M365 Copilot',
-    keywordsFilter: AI_KEYWORDS,
-    detectCopilotStudio: true,
-    maxMatchedItems: 15,
-  },
-  {
-    name: 'Microsoft 365 Copilot Blog (Tech Community)',
-    url: 'https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=Microsoft365Copilot&interaction.style=blog',
-    sourceType: 'Official Blog',
-    defaultCategory: 'M365 Copilot',
-    detectCopilotStudio: true,
-    maxMatchedItems: 15,
-  },
-  {
-    name: 'Microsoft Tech Community Official Blogs',
-    url: 'https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Community?interaction.style=blog',
-    sourceType: 'Official Blog',
-    defaultCategory: 'M365 Copilot',
-    keywordsFilter: [
-      'Microsoft 365 Copilot',
-      'Copilot Studio',
-      'Power Platform',
-      'Power Automate',
-      'Power Apps',
-      'AI Builder',
-    ],
-    detectCopilotStudio: true,
-    maxMatchedItems: 15,
-  },
-  {
-    name: 'Microsoft Power Platform Blog',
-    url: 'https://www.microsoft.com/en-us/power-platform/blog/feed/',
-    sourceType: 'Official Blog',
-    defaultCategory: 'Power Platform AI',
-    keywordsFilter: AI_KEYWORDS,
-    detectCopilotStudio: true,
-    maxMatchedItems: 15,
-  },
-  {
-    name: 'Microsoft Power Automate Blog',
-    url: 'https://www.microsoft.com/en-us/power-platform/blog/power-automate/feed/',
-    sourceType: 'Official Blog',
-    defaultCategory: 'Power Platform AI',
-    keywordsFilter: AI_KEYWORDS,
-    detectCopilotStudio: true,
-    maxMatchedItems: 12,
-  },
-  {
-    name: 'Microsoft Power Apps Blog',
-    url: 'https://www.microsoft.com/en-us/power-platform/blog/power-apps/feed/',
-    sourceType: 'Official Blog',
-    defaultCategory: 'Power Platform AI',
-    keywordsFilter: AI_KEYWORDS,
-    detectCopilotStudio: true,
-    maxMatchedItems: 12,
-  },
-
-  {
-    name: 'Microsoft Dynamics 365 & Agentic AI Blog',
-    url: 'https://www.microsoft.com/en-us/dynamics-365/blog/feed/',
-    sourceType: 'Official Blog',
-    defaultCategory: 'Power Platform AI',
-    keywordsFilter: ['Copilot Studio', 'Power Platform', 'Autonomous Agent', 'AI Builder'],
-    detectCopilotStudio: true,
-    maxMatchedItems: 10,
-  },
-
-  // --- 2. Official Microsoft 365 & Copilot Roadmap RSS (Full Feed Scan!) ---
-  {
-    name: 'Microsoft 365 Official Roadmap',
-    url: 'https://www.microsoft.com/microsoft-365/RoadmapFeatureRSS',
-    sourceType: 'Roadmap',
-    defaultCategory: 'M365 Copilot',
-    keywordsFilter: ['Copilot', 'Copilot Studio', 'Agent'],
-    detectCopilotStudio: true,
-    maxMatchedItems: 20,
-  },
-
-  // --- 3. Official Microsoft Learn Documentation & "What's New" RSS ---
-  {
-    name: 'Microsoft Learn · Copilot Studio',
-    url: 'https://learn.microsoft.com/api/search/rss?search=%22Copilot+Studio%22+%22what%27s+new%22+OR+agent+OR+MCP&locale=en-us&$filter=category+eq+%27Documentation%27',
-    sourceType: 'Microsoft Learn',
-    defaultCategory: 'Copilot Studio',
-    maxMatchedItems: 12,
-  },
-  {
-    name: 'Microsoft Learn · M365 Copilot Release Notes & Docs',
-    url: 'https://learn.microsoft.com/api/search/rss?search=%22Microsoft+365+Copilot%22+%22release+notes%22+OR+%22what%27s+new%22+OR+agent&locale=en-us&$filter=category+eq+%27Documentation%27',
-    sourceType: 'Microsoft Learn',
-    defaultCategory: 'Microsoft Learn Docs',
-    maxMatchedItems: 12,
-  },
-  {
-    name: 'Microsoft Learn · Power Platform AI & AI Builder',
-    url: 'https://learn.microsoft.com/api/search/rss?search=%22AI+Builder%22+OR+%22Power+Automate%22+Copilot+OR+%22Power+Apps%22+Copilot&locale=en-us&$filter=category+eq+%27Documentation%27',
-    sourceType: 'Microsoft Learn',
-    defaultCategory: 'Power Platform AI',
-    keywordsFilter: AI_KEYWORDS,
-    maxMatchedItems: 12,
-  },
-];
 
 // ============================================================================
 // HELPERS
@@ -229,6 +90,17 @@ const OFFICIAL_MICROSOFT_FEEDS: FeedSourceConfig[] = [
 
 function sha256Short(input: string): string {
   return createHash('sha256').update(input.trim().toLowerCase()).digest('hex').slice(0, 16);
+}
+
+function parseUtcDate(raw: string | undefined | null): Date | null {
+  if (!raw) return null;
+  const trimmed = raw.trim();
+  // `v1/m365` returns timestamps like "2026-11-26T00:16:54" without trailing Z (UTC)
+  const normalized = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?$/.test(trimmed)
+    ? `${trimmed}Z`
+    : trimmed;
+  const d = new Date(normalized);
+  return Number.isNaN(d.getTime()) ? null : d;
 }
 
 function normalizeUrl(rawUrl: string): string {
@@ -244,38 +116,12 @@ function normalizeUrl(rawUrl: string): string {
   }
 }
 
-function isAllowedOfficialUrl(urlStr: string, sourceType: FeedSourceConfig['sourceType']): boolean {
-  try {
-    const u = new URL(urlStr);
-
-    // Exclude Tech Community user discussion forum threads (/m-p/ or /td-p/); allow blog articles (/ba-p/)
-    if (u.hostname.includes('techcommunity.microsoft.com')) {
-      if (u.pathname.includes('/m-p/') || u.pathname.includes('/td-p/')) {
-        return false;
-      }
-    }
-
-    // For Microsoft Learn, require specific product documentation subpages (exclude bare root landing pages)
-    if (sourceType === 'Microsoft Learn' && u.hostname === 'learn.microsoft.com') {
-      const path = u.pathname.toLowerCase();
-      const matchedPrefix = ALLOWED_LEARN_PATH_PREFIXES.find((prefix) => path.startsWith(prefix));
-      if (!matchedPrefix) return false;
-
-      // Exclude bare root hub index (e.g. "/en-us/power-platform/" with nothing after it)
-      const remainder = path.slice(matchedPrefix.length).replace(/\/+$/, '');
-      if (!remainder || remainder === 'index') return false;
-    }
-
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function stripHtmlAndClean(raw: string): string {
   return raw
     .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?>[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<br\s*\/?>/gi, '. ')
+    .replace(/<\/p>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')
@@ -288,15 +134,9 @@ function stripHtmlAndClean(raw: string): string {
     .replace(/&gt;/gi, '>')
     .replace(/&#(\d+);/g, (_, code) => String.fromCharCode(Number(code)))
     .replace(/https?:\/\/\S+/g, '')
-    .replace(/\bSummarize this article for me\b/gi, ' ')
-    .replace(/\bIn this article\b/gi, ' ')
-    // Strip standard Microsoft Learn boilerplate callout banners
-    .replace(
-      /\bNote\s+This article describes features used in agents or agent flows powered by the standard harness\.?/gi,
-      ' '
-    )
-    .replace(/\b(?:Note|Important|Tip)\s+(?=[A-Z])/g, '')
+    .replace(/\bCustomer benefit[\s.:–-]*/gi, 'Customer benefit: ')
     .replace(/\bThe post .* appeared first on .*\./gi, ' ')
+    .replace(/\.\s*\./g, '.')
     .replace(/([.!?])([A-Z])/g, '$1 $2')
     .replace(/\s+/g, ' ')
     .trim();
@@ -310,83 +150,324 @@ function matchesKeywords(text: string, keywords: readonly string[]): boolean {
   });
 }
 
-/**
- * Extracts 2 distinct, clean, executive bullet points from official Microsoft RSS/Learn text.
- */
-function buildCleanTwoBulletSummary(
-  title: string,
-  rawText: string,
-  source: string,
-  sourceType: FeedSourceConfig['sourceType']
-): string[] {
-  let cleaned = stripHtmlAndClean(rawText);
+function clampSentence(input: string, maxLen = 195): string {
+  const s = input.replace(/^[•\-*]\s*/, '').trim();
+  if (!s) return '';
+  if (s.length <= maxLen) {
+    return /[.!?…]$/.test(s) ? s : `${s}.`;
+  }
+  return `${s.slice(0, maxLen - 1).replace(/\s+\S*$/, '').trim()}…`;
+}
 
-  // Strip repeated leading article title from Microsoft Learn RSS snippets
-  const shortTitle = title.split(' - ')[0]?.trim() ?? '';
-  if (shortTitle.length > 8 && cleaned.toLowerCase().startsWith(shortTitle.toLowerCase())) {
-    cleaned = cleaned.slice(shortTitle.length).replace(/^[\s:–-]+/, '').trim();
+function extractTwoBullets(
+  rawDescription: string,
+  fallbackSecondBullet: string
+): string[] {
+  const cleaned = stripHtmlAndClean(rawDescription);
+  if (!cleaned) {
+    return ['Official Microsoft release update.', fallbackSecondBullet];
   }
 
-  const clampSentence = (input: string, maxLen = 185): string => {
-    const s = input.replace(/^[•\-*]\s*/, '').trim();
-    if (!s) return '';
-    if (s.length <= maxLen) {
-      return /[.!?…]$/.test(s) ? s : `${s}.`;
-    }
-    return `${s.slice(0, maxLen - 1).replace(/\s+\S*$/, '').trim()}…`;
-  };
-
-  const defaultSecondBullet =
-    sourceType === 'Microsoft Learn'
-      ? 'Official Microsoft Learn documentation with configuration steps, prerequisites, and governance details.'
-      : sourceType === 'Roadmap'
-        ? 'Tracked on the official Microsoft Roadmap with rollout phase, target availability, and tenant impact.'
-        : `Official Microsoft announcement published via ${source}.`;
-
-  if (!cleaned) {
+  // Check if Roadmap description has an explicit "Customer benefit:" section
+  const benefitSplit = cleaned.split(/Customer benefit:\s*/i);
+  if (benefitSplit.length >= 2 && benefitSplit[0]!.trim().length >= 20 && benefitSplit[1]!.trim().length >= 20) {
+    const firstSentence = benefitSplit[0]!.trim().split(/(?<=[.!?])\s+/)[0] ?? benefitSplit[0]!.trim();
+    const benefitSentence = benefitSplit[1]!.trim().split(/(?<=[.!?])\s+/)[0] ?? benefitSplit[1]!.trim();
     return [
-      `Official ${sourceType.toLowerCase()} update on ${source}: "${title}".`,
-      defaultSecondBullet,
+      clampSentence(firstSentence),
+      clampSentence(`Impact: ${benefitSentence}`),
     ];
   }
 
   const sentences = cleaned
     .split(/(?<=[.!?])\s+/)
     .map((s) => s.trim())
-    .filter(
-      (s) =>
-        s.length >= 25 &&
-        s.toLowerCase() !== title.toLowerCase() &&
-        !/^(read more|learn more|click here|in this article)/i.test(s)
-    );
+    .filter((s) => s.length >= 22);
 
   if (sentences.length >= 2 && sentences[0] !== sentences[1]) {
-    return [clampSentence(sentences[0]), clampSentence(sentences[1])];
+    return [clampSentence(sentences[0]!), clampSentence(sentences[1]!)];
   }
 
-  if (sentences.length >= 1) {
-    return [clampSentence(sentences[0]), defaultSecondBullet];
+  if (sentences.length === 1) {
+    return [clampSentence(sentences[0]!), fallbackSecondBullet];
   }
 
-  return [clampSentence(cleaned), defaultSecondBullet];
+  return [clampSentence(cleaned), fallbackSecondBullet];
 }
 
 // ============================================================================
-// SOURCE 1: OFFICIAL RSS & LEARN FEEDS
+// SOURCE 1: OFFICIAL UNIFIED MICROSOFT ROADMAP API (`v1/m365`)
 // ============================================================================
 
-interface RawParsedCandidate {
-  id: string;
-  title: string;
+interface RoadmapApiTag {
+  tagName?: string;
+}
+
+interface RoadmapApiItem {
+  id: number | string;
+  title?: string;
+  description?: string;
+  moreInfoLink?: string | null;
+  publicDisclosureAvailabilityDate?: string | null;
+  publicPreviewDate?: string | null;
+  created?: string;
+  modified?: string;
+  status?: string; // "In development" | "Rolling out" | "Launched"
+  tagsContainer?: {
+    products?: RoadmapApiTag[];
+    releasePhase?: RoadmapApiTag[];
+  };
+}
+
+const M365_COPILOT_PRODUCTS = new Set([
+  'Microsoft Copilot (Microsoft 365)',
+  'Microsoft Agent 365',
+]);
+
+const POWER_PLATFORM_PRODUCTS = new Set([
+  'Power Apps',
+  'Power Automate',
+  'Power Pages',
+  'Microsoft Dataverse',
+  'Microsoft Power Platform governance and administration',
+]);
+
+function classifyRoadmapCategory(
+  productTags: string[],
+  combinedText: string
+): UpdateCategory | null {
+  if (
+    productTags.includes('Microsoft Copilot Studio') ||
+    matchesKeywords(combinedText, COPILOT_STUDIO_KEYWORDS)
+  ) {
+    return 'Copilot Studio';
+  }
+
+  const isPowerPlatformProduct = productTags.some((p) => POWER_PLATFORM_PRODUCTS.has(p));
+  if (isPowerPlatformProduct) {
+    // Include Power Platform roadmap items if they relate to AI/Copilot/Agents/Governance,
+    // OR all Power Platform governance/AI updates on the unified roadmap
+    if (
+      matchesKeywords(combinedText, AI_AND_COPILOT_KEYWORDS) ||
+      productTags.includes('Microsoft Power Platform governance and administration')
+    ) {
+      return 'Power Platform AI';
+    }
+    // Also include major new Power Apps / Power Automate roadmap additions if they mention modern AI/Copilot/Data workflows
+    return 'Power Platform AI';
+  }
+
+  if (productTags.some((p) => M365_COPILOT_PRODUCTS.has(p))) {
+    return 'M365 Copilot';
+  }
+
+  // Catch Dynamics / M365 cross-product Copilot agents (e.g. Copilot Cowork / Sales Research Agent)
+  if (/\bmicrosoft 365 copilot\b|\bcopilot cowork\b|\bwork iq\b/i.test(combinedText)) {
+    return 'M365 Copilot';
+  }
+
+  return null;
+}
+
+function isCurrentOrUpcomingReleaseMonth(
+  availabilityStr: string | null | undefined,
+  referenceDate: Date
+): boolean {
+  if (!availabilityStr) return true;
+  // Format from Microsoft Roadmap API: "November CY2026", "March CY2027"
+  const match = availabilityStr.match(
+    /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+CY(\d{4})\b/i
+  );
+  if (!match) return true;
+  const monthNames = [
+    'january',
+    'february',
+    'march',
+    'april',
+    'may',
+    'june',
+    'july',
+    'august',
+    'september',
+    'october',
+    'november',
+    'december',
+  ];
+  const monthIndex = monthNames.indexOf(match[1]!.toLowerCase());
+  const year = Number(match[2]);
+  if (monthIndex < 0 || Number.isNaN(year)) return true;
+
+  // End of that release month must be within ~45 days of referenceDate or in the future
+  const endOfReleaseMonth = new Date(Date.UTC(year, monthIndex + 1, 0, 23, 59, 59));
+  const fortyFiveDaysAgo = new Date(referenceDate.getTime() - 45 * 24 * 60 * 60 * 1000);
+  return endOfReleaseMonth >= fortyFiveDaysAgo;
+}
+
+function formatAvailability(previewDate?: string | null, gaDate?: string | null): string | undefined {
+  const parts: string[] = [];
+  if (previewDate?.trim()) parts.push(`Preview: ${previewDate.trim()}`);
+  if (gaDate?.trim()) parts.push(`GA: ${gaDate.trim()}`);
+  return parts.length > 0 ? parts.join(' · ') : undefined;
+}
+
+async function fetchUnifiedRoadmapUpdates(
+  windowStart: Date,
+  windowEnd: Date
+): Promise<StoredRadarItem[]> {
+  const endpoint = 'https://www.microsoft.com/releasecommunications/api/v1/m365';
+  console.log('📡 Fetching Official Unified Microsoft Roadmap API (`releasecommunications/api/v1/m365`)…');
+
+  const response = await fetch(endpoint, {
+    headers: {
+      Accept: 'application/json',
+      'User-Agent':
+        'Mozilla/5.0 (compatible; CopilotPowerPlatformAIRadar/2.1)',
+    },
+  });
+
+  if (!response.ok) {
+    throw new Error(`HTTP ${response.status} querying Microsoft Roadmap API`);
+  }
+
+  const allItems = (await response.json()) as RoadmapApiItem[];
+  const collected: StoredRadarItem[] = [];
+  let newCount = 0;
+  let rolloutOrLaunchedCount = 0;
+
+  for (const item of allItems) {
+    const idStr = String(item.id ?? '').trim();
+    const rawTitle = item.title?.trim() ?? '';
+    const rawDesc = item.description ?? '';
+    if (!idStr || !rawTitle) continue;
+
+    const productTags = (item.tagsContainer?.products ?? [])
+      .map((p) => p.tagName?.trim() ?? '')
+      .filter(Boolean);
+
+    const combinedText = `${rawTitle} ${stripHtmlAndClean(rawDesc)}`;
+    const category = classifyRoadmapCategory(productTags, combinedText);
+    if (!category) continue;
+
+    const createdDate = parseUtcDate(item.created);
+    const modifiedDate = parseUtcDate(item.modified);
+    const status = (item.status ?? 'In development').trim();
+
+    const isNewlyAddedInWindow =
+      createdDate !== null && createdDate >= windowStart && createdDate <= windowEnd;
+
+    const isNewlyRollingOutOrLaunchedInWindow =
+      !isNewlyAddedInWindow &&
+      modifiedDate !== null &&
+      modifiedDate >= windowStart &&
+      modifiedDate <= windowEnd &&
+      (status === 'Rolling out' || status === 'Launched') &&
+      isCurrentOrUpcomingReleaseMonth(
+        item.publicDisclosureAvailabilityDate ?? item.publicPreviewDate,
+        windowEnd
+      );
+
+    if (!isNewlyAddedInWindow && !isNewlyRollingOutOrLaunchedInWindow) {
+      // Strictly skip anything outside the 14-day window AND skip old "In development" date-shifts!
+      continue;
+    }
+
+    const effectiveDate = isNewlyAddedInWindow ? createdDate! : modifiedDate!;
+    let badgeType: UpdateBadgeType;
+    if (isNewlyAddedInWindow) {
+      badgeType = status === 'Launched' ? 'Launched' : status === 'Rolling out' ? 'Rolling out' : 'New on Roadmap';
+      newCount++;
+    } else {
+      badgeType = status === 'Launched' ? 'Launched' : 'Rolling out';
+      rolloutOrLaunchedCount++;
+    }
+
+    const availability = formatAvailability(
+      item.publicPreviewDate,
+      item.publicDisclosureAvailabilityDate
+    );
+
+    const fallbackBullet = availability
+      ? `Roadmap #${idStr} (${status}) — Target rollout: ${availability}.`
+      : `Roadmap #${idStr} — Current Microsoft Roadmap status: ${status}.`;
+
+    const primaryProduct = productTags[0] ?? category;
+
+    collected.push({
+      id: `roadmap_${idStr}`,
+      roadmapId: idStr,
+      title: stripHtmlAndClean(rawTitle),
+      url: `https://www.microsoft.com/en-us/microsoft-365/roadmap?id=${encodeURIComponent(idStr)}`,
+      ...(item.moreInfoLink?.trim() ? { moreInfoUrl: normalizeUrl(item.moreInfoLink) } : {}),
+      source: `Microsoft Roadmap · ${primaryProduct}`,
+      badgeType,
+      roadmapStatus: status,
+      ...(availability ? { availability } : {}),
+      category,
+      publishedAt: effectiveDate.toISOString(),
+      summary: extractTwoBullets(rawDesc, fallbackBullet),
+    });
+  }
+
+  console.log(
+    `   ↳ Matched ${collected.length} strict 14-day Roadmap item(s) (${newCount} newly added, ${rolloutOrLaunchedCount} newly rolling out/launched)`
+  );
+  return collected;
+}
+
+// ============================================================================
+// SOURCE 2: OFFICIAL MICROSOFT PRODUCT ANNOUNCEMENT BLOGS (STRICT 14 DAYS)
+// ============================================================================
+
+interface BlogFeedConfig {
+  name: string;
   url: string;
-  source: string;
-  sourceType: FeedSourceConfig['sourceType'];
-  category: UpdateCategory;
-  publishedDate: Date;
-  summary: string[];
+  defaultCategory: UpdateCategory;
+  keywordsFilter: readonly string[];
 }
 
-async function fetchRssAndLearnSources(cutoffDate: Date): Promise<RawParsedCandidate[]> {
+const OFFICIAL_ANNOUNCEMENT_BLOGS: BlogFeedConfig[] = [
+  {
+    name: 'Microsoft 365 Official Blog',
+    url: 'https://www.microsoft.com/en-us/microsoft-365/blog/feed/',
+    defaultCategory: 'M365 Copilot',
+    keywordsFilter: AI_AND_COPILOT_KEYWORDS,
+  },
+  {
+    name: 'Microsoft 365 Copilot Blog',
+    url: 'https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=Microsoft365Copilot&interaction.style=blog',
+    defaultCategory: 'M365 Copilot',
+    keywordsFilter: AI_AND_COPILOT_KEYWORDS,
+  },
+  {
+    name: 'Microsoft Power Platform Blog',
+    url: 'https://www.microsoft.com/en-us/power-platform/blog/feed/',
+    defaultCategory: 'Power Platform AI',
+    keywordsFilter: AI_AND_COPILOT_KEYWORDS,
+  },
+  {
+    name: 'Microsoft Power Automate Blog',
+    url: 'https://www.microsoft.com/en-us/power-platform/blog/power-automate/feed/',
+    defaultCategory: 'Power Platform AI',
+    keywordsFilter: AI_AND_COPILOT_KEYWORDS,
+  },
+  {
+    name: 'Microsoft Power Apps Blog',
+    url: 'https://www.microsoft.com/en-us/power-platform/blog/power-apps/feed/',
+    defaultCategory: 'Power Platform AI',
+    keywordsFilter: AI_AND_COPILOT_KEYWORDS,
+  },
+  {
+    name: 'Microsoft Dynamics 365 & Power Platform Blog',
+    url: 'https://www.microsoft.com/en-us/dynamics-365/blog/feed/',
+    defaultCategory: 'Power Platform AI',
+    keywordsFilter: ['Copilot Studio', 'Power Platform', 'Autonomous Agent', 'AI Builder'],
+  },
+];
+
+async function fetchStrictRecentBlogPosts(
+  windowStart: Date,
+  windowEnd: Date
+): Promise<StoredRadarItem[]> {
   const parser = new Parser({
     timeout: 15000,
     headers: {
@@ -396,165 +477,142 @@ async function fetchRssAndLearnSources(cutoffDate: Date): Promise<RawParsedCandi
     },
   });
 
-  const allParsed: RawParsedCandidate[] = [];
+  const collected: StoredRadarItem[] = [];
 
-  for (const feedConfig of OFFICIAL_MICROSOFT_FEEDS) {
+  for (const blog of OFFICIAL_ANNOUNCEMENT_BLOGS) {
     try {
-      console.log(`📡 Fetching: ${feedConfig.name}`);
-      const feed = await parser.parseURL(feedConfig.url);
-      const maxMatches = feedConfig.maxMatchedItems ?? 20;
-      let matchedInFeed = 0;
+      console.log(`📡 Fetching Blog RSS: ${blog.name}`);
+      const feed = await parser.parseURL(blog.url);
+      let matched = 0;
 
-      // Scan ALL items in the feed so high-volume feeds (like M365 Roadmap) never miss Copilot items
       for (const item of feed.items ?? []) {
-        if (matchedInFeed >= maxMatches) break;
-
         const rawUrl = item.link?.trim();
         const rawTitle = item.title?.trim();
         if (!rawUrl || !rawTitle) continue;
 
-        const cleanUrl = normalizeUrl(rawUrl);
-        if (!isAllowedOfficialUrl(cleanUrl, feedConfig.sourceType)) continue;
+        // Exclude Tech Community user forum discussions (/m-p/, /td-p/)
+        if (rawUrl.includes('/m-p/') || rawUrl.includes('/td-p/')) continue;
 
-        const dateStr =
-          item.isoDate ??
-          item.pubDate ??
-          ((item as Record<string, unknown>).updated as string | undefined);
-        const publishedDate = dateStr ? new Date(dateStr) : null;
-        if (!publishedDate || Number.isNaN(publishedDate.getTime())) continue;
-        if (publishedDate < cutoffDate) continue;
+        const pubDate = parseUtcDate(item.isoDate ?? item.pubDate);
+        if (!pubDate || pubDate < windowStart || pubDate > windowEnd) continue;
 
         const cleanTitle = stripHtmlAndClean(rawTitle);
         const rawBody = [
           item.contentSnippet ?? '',
           item.content ?? '',
-          ((item as Record<string, unknown>).summary as string | undefined) ?? '',
           ((item as Record<string, unknown>).description as string | undefined) ?? '',
         ].join(' ');
 
-        const combinedText = `${cleanTitle} ${stripHtmlAndClean(rawBody)}`;
+        const combined = `${cleanTitle} ${stripHtmlAndClean(rawBody)}`;
+        if (!matchesKeywords(combined, blog.keywordsFilter)) continue;
 
-        if (feedConfig.keywordsFilter && !matchesKeywords(combinedText, feedConfig.keywordsFilter)) {
-          continue;
-        }
+        const category: UpdateCategory = matchesKeywords(combined, COPILOT_STUDIO_KEYWORDS)
+          ? 'Copilot Studio'
+          : blog.defaultCategory;
 
-        let category: UpdateCategory = feedConfig.defaultCategory;
-        if (
-          feedConfig.detectCopilotStudio &&
-          matchesKeywords(combinedText, COPILOT_STUDIO_KEYWORDS)
-        ) {
-          category = 'Copilot Studio';
-        }
+        const cleanUrl = normalizeUrl(rawUrl);
 
-        allParsed.push({
-          id: `ms_${sha256Short(cleanUrl)}`,
+        collected.push({
+          id: `blog_${sha256Short(cleanUrl)}`,
           title: cleanTitle,
           url: cleanUrl,
-          source: feedConfig.name,
-          sourceType: feedConfig.sourceType,
+          source: blog.name,
+          badgeType: 'Official Blog',
           category,
-          publishedDate,
-          summary: buildCleanTwoBulletSummary(
-            cleanTitle,
+          publishedAt: pubDate.toISOString(),
+          summary: extractTwoBullets(
             rawBody,
-            feedConfig.name,
-            feedConfig.sourceType
+            `Official announcement published on ${blog.name}.`
           ),
         });
-        matchedInFeed++;
+        matched++;
       }
 
-      console.log(`   ↳ Matched ${matchedInFeed} recent item(s) within lookback window`);
+      console.log(`   ↳ Matched ${matched} blog post(s) strictly within 14-day window`);
     } catch (error) {
       console.warn(
-        `⚠️  Skipped "${feedConfig.name}":`,
+        `⚠️  Skipped "${blog.name}":`,
         error instanceof Error ? error.message : error
       );
     }
   }
 
-  return allParsed;
+  return collected;
 }
 
 // ============================================================================
 // MAIN ORCHESTRATOR
 // ============================================================================
 
-async function runForLookback(lookbackDays: number, now: Date): Promise<RawParsedCandidate[]> {
-  const cutoffDate = new Date(now.getTime() - lookbackDays * 24 * 60 * 60 * 1000);
-  const rssItems = await fetchRssAndLearnSources(cutoffDate);
-
-  const combined = [...rssItems].sort(
-    (a, b) => b.publishedDate.getTime() - a.publishedDate.getTime()
+async function main(): Promise<void> {
+  const windowEnd = new Date();
+  const windowStart = new Date(
+    windowEnd.getTime() - STRICT_LOOKBACK_DAYS * 24 * 60 * 60 * 1000
   );
 
+  console.log('======================================================================');
+  console.log('🚀 Copilot & Power Platform AI Radar — Strict 14-Day Roadmap & Blog Sync');
+  console.log(`📅 Exact 14-day window: ${windowStart.toISOString()} -> ${windowEnd.toISOString()}`);
+  console.log('======================================================================');
+
+  const [roadmapItems, blogItems] = await Promise.all([
+    fetchUnifiedRoadmapUpdates(windowStart, windowEnd),
+    fetchStrictRecentBlogPosts(windowStart, windowEnd),
+  ]);
+
+  const combined = [...roadmapItems, ...blogItems].sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
+
+  // Deduplicate by ID and normalized title
   const seenIds = new Set<string>();
   const seenTitles = new Set<string>();
-  const unique: RawParsedCandidate[] = [];
+  const uniqueUpdates: StoredRadarItem[] = [];
 
   for (const item of combined) {
     const titleKey = item.title.toLowerCase();
     if (seenIds.has(item.id) || seenTitles.has(titleKey)) continue;
     seenIds.add(item.id);
     seenTitles.add(titleKey);
-    unique.push(item);
-  }
-
-  return unique;
-}
-
-async function main(): Promise<void> {
-  const now = new Date();
-  console.log('======================================================================');
-  console.log('🚀 Copilot & Power Platform AI Radar — Official Microsoft Sync (Zero-Key)');
-  console.log(`🕒 Timestamp: ${now.toISOString()}`);
-  console.log('======================================================================');
-
-  let activeLookbackDays = PRIMARY_LOOKBACK_DAYS;
-  let selected = await runForLookback(PRIMARY_LOOKBACK_DAYS, now);
-
-  if (selected.length < 8) {
-    console.log('\nℹ️  Fewer than 8 items in 14-day window; expanding lookback to 30 days…');
-    activeLookbackDays = FALLBACK_LOOKBACK_DAYS;
-    selected = await runForLookback(FALLBACK_LOOKBACK_DAYS, now);
+    uniqueUpdates.push(item);
   }
 
   const payload: RadarDataPayload = {
-    lastRefreshedAt: now.toISOString(),
-    lookbackDays: activeLookbackDays,
-    itemsSynced: selected.length,
-    updates: selected.map((item) => ({
-      id: item.id,
-      title: item.title,
-      url: item.url,
-      source: item.source,
-      sourceType: item.sourceType,
-      category: item.category,
-      publishedAt: item.publishedDate.toISOString(),
-      summary: item.summary,
-    })),
+    lastRefreshedAt: windowEnd.toISOString(),
+    windowStartAt: windowStart.toISOString(),
+    windowEndAt: windowEnd.toISOString(),
+    lookbackDays: STRICT_LOOKBACK_DAYS,
+    itemsSynced: uniqueUpdates.length,
+    updates: uniqueUpdates,
   };
 
   await mkdir(dirname(OUTPUT_JSON_PATH), { recursive: true });
   await writeFile(OUTPUT_JSON_PATH, `${JSON.stringify(payload, null, 2)}\n`, 'utf-8');
 
-  // Print category breakdown for quick verification
-  const breakdown: Record<UpdateCategory, number> = {
+  const byCategory: Record<UpdateCategory, number> = {
     'M365 Copilot': 0,
     'Copilot Studio': 0,
     'Power Platform AI': 0,
-    'Microsoft Learn Docs': 0,
   };
-  for (const u of payload.updates) {
-    breakdown[u.category]++;
+  const byBadge: Record<UpdateBadgeType, number> = {
+    'New on Roadmap': 0,
+    'Rolling out': 0,
+    Launched: 0,
+    'Official Blog': 0,
+  };
+
+  for (const u of uniqueUpdates) {
+    byCategory[u.category]++;
+    byBadge[u.badgeType]++;
   }
 
-  console.log('\n📊 Category Breakdown:');
-  for (const [cat, count] of Object.entries(breakdown)) {
-    console.log(`   • ${cat}: ${count}`);
-  }
-  console.log(`\n✅ Wrote ${payload.itemsSynced} official Microsoft update(s) (last ${activeLookbackDays} days) to:`);
-  console.log(`   ${OUTPUT_JSON_PATH}`);
+  console.log('\n📊 Category Breakdown (Strict 14 Days):');
+  for (const [k, v] of Object.entries(byCategory)) console.log(`   • ${k}: ${v}`);
+
+  console.log('\n🏷️  Update Type Breakdown:');
+  for (const [k, v] of Object.entries(byBadge)) console.log(`   • ${k}: ${v}`);
+
+  console.log(`\n✅ Wrote ${payload.itemsSynced} strict 14-day update(s) to ${OUTPUT_JSON_PATH}`);
   process.exit(0);
 }
 

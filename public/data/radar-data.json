@@ -1,196 +1,85 @@
 {
-  "lastRefreshedAt": "2026-11-29T18:41:16.424Z",
+  "lastRefreshedAt": "2026-11-29T18:59:53.620Z",
+  "windowStartAt": "2026-11-15T18:59:53.620Z",
+  "windowEndAt": "2026-11-29T18:59:53.620Z",
   "lookbackDays": 14,
-  "itemsSynced": 50,
+  "itemsSynced": 39,
   "updates": [
     {
-      "id": "ms_856e73008d47b72c",
-      "title": "Skills overview for agents (Microsoft Copilot) - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-overview",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-27T19:03:00.000Z",
-      "summary": [
-        "Agent skills are packages of instructions, scripts, and resources that give agents specialized capabilities and domain expertise.",
-        "Unlike tools, which connect to external services, skills are self-contained sets of instructions and logic that you can."
-      ]
-    },
-    {
-      "id": "ms_c1687d24677792d1",
-      "title": "Add tools to custom agents - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-27T19:03:00.000Z",
-      "summary": [
-        "Tools are building blocks that let your agent interact with external systems.",
-        "A Microsoft Copilot plugin is different: it packages skills, tools such as MCP servers, and agents."
-      ]
-    },
-    {
-      "id": "ms_0cd21f6740127562",
-      "title": "Agents overview - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-27T19:03:00.000Z",
-      "summary": [
-        "Agents in Microsoft Copilot Studio are AI-powered assistants that understand your business context and take action on your behalf.",
-        "You build agents on one of three harnesses: the Microsoft Copilot harness for reasoning-heavy, multistep work, the Customer Conversation harness for."
-      ]
-    },
-    {
-      "id": "ms_900c739fb8ff4522",
-      "title": "Create a skill for an agent (Microsoft Copilot) - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-create",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-27T19:03:00.000Z",
-      "summary": [
-        "You can create custom skills for your agent from the Build tab, either from scratch or with help from Copilot.",
-        "Agents powered by the Microsoft Copilot harness support three methods for adding a skill: uplo..."
-      ]
-    },
-    {
-      "id": "ms_232143fdf2d2863c",
-      "title": "Unlocking Data Value with Fabric and Microsoft AI Agents: Choose, Deploy, Optimise",
-      "url": "https://techcommunity.microsoft.com/t5/analytics-on-azure-blog/unlocking-data-value-with-fabric-and-microsoft-ai-agents-choose/ba-p/4574895",
-      "source": "Microsoft Tech Community Official Blogs",
-      "sourceType": "Official Blog",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-26T15:45:59.000Z",
-      "summary": [
-        "Over the past few years, most organisations I work with have invested heavily in their data platforms: landing data, modelling it and publishing reports.",
-        "Yet when a business leader has a new question, the answer is often still a request to the BI team, a hunt for the right report, or someone writing a query."
-      ]
-    },
-    {
-      "id": "ms_a743a18fb4071e1e",
-      "title": "Microsoft Viva: Access Management for Copilot Analytics",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=578862",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
-      "category": "M365 Copilot",
+      "id": "roadmap_581895",
+      "roadmapId": "581895",
+      "title": "Microsoft Power Platform governance and administration: Create and manage Filter-based Security filters in Power Platform Maker portal",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=581895",
+      "source": "Microsoft Roadmap · Microsoft Power Platform governance and administration",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: December CY2026 · GA: March CY2027",
+      "category": "Power Platform AI",
       "publishedAt": "2026-11-26T00:16:54.000Z",
       "summary": [
-        "Admins can now manage who has access to Viva Insights - Copilot Analytics, and what they can do, directly in the product.",
-        "The new Access Management experience brings role assignment and permissions into one place for Global administrators, AI administrators and Viva Insights administrators, instead of…"
+        "Admins and makers can create and manage filters for Filter-based Security through a simplified management experience.",
+        "Impact: Organizations can more easily configure and maintain Filter-based Security policies through a centralized experience."
       ]
     },
     {
-      "id": "ms_fe61292835ffa4e6",
-      "title": "Microsoft Ignite 2026 Recap: Celebrating Community, Connection, and the Power of Learning Together",
-      "url": "https://techcommunity.microsoft.com/t5/microsoft-365-blog/microsoft-ignite-2026-recap-celebrating-community-connection-and/ba-p/4576748",
-      "source": "Microsoft Tech Community Official Blogs",
-      "sourceType": "Official Blog",
+      "id": "roadmap_571888",
+      "roadmapId": "571888",
+      "title": "Power Apps: Model-driven applications in Business Apps in Work IQ",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=571888",
+      "moreInfoUrl": "https://learn.microsoft.com/power-apps/user/use-business-apps-work-iq",
+      "source": "Microsoft Roadmap · Power Apps",
+      "badgeType": "Launched",
+      "roadmapStatus": "Launched",
+      "availability": "Preview: September CY2026 · GA: November CY2026",
       "category": "Copilot Studio",
-      "publishedAt": "2026-11-25T18:57:11.000Z",
+      "publishedAt": "2026-11-26T00:16:54.000Z",
       "summary": [
-        "From inspiring conversations to practical AI learning, Microsoft Ignite 2026 reminded us that innovation is even more powerful when we build and learn together.",
-        "Microsoft Ignite brought the global Microsoft community together in San Francisco, November 16–20, for a week of learning, collaboration, and connection."
+        "Power Apps model-driven apps are now available as Business Apps in Work IQ.",
+        "They can be accessed through the Work IQ (Preview) tool in Copilot Studio or through a natural-language chat experience powered by Work IQ MCP."
       ]
     },
     {
-      "id": "ms_ec888edd996a6562",
-      "title": "Select a primary AI model for your agent - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-25T01:03:00.000Z",
-      "summary": [
-        "In Microsoft Copilot Studio, the primary AI model you select for your agent powers generative orchestration.",
-        "Standard harness availability Model Tag/Category Asia."
-      ]
-    },
-    {
-      "id": "ms_8ddaa195155748bb",
-      "title": "Dynamics 365 Human Resources: Agent onboarding for new employees",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581772",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
-      "category": "M365 Copilot",
+      "id": "roadmap_581777",
+      "roadmapId": "581777",
+      "title": "Microsoft Power Platform governance and administration: Unify finance and operations system administrator user and role management in Power Platform admin center",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=581777",
+      "source": "Microsoft Roadmap · Microsoft Power Platform governance and administration",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "GA: January CY2027",
+      "category": "Power Platform AI",
       "publishedAt": "2026-11-25T00:10:31.000Z",
       "summary": [
-        "Business value Onboarding in Dynamics 365 Human Resources spans several pages and two people: HR administrators hire the candidate, enroll leave and set compensation, while the new…",
-        "A new agentic onboarding experience will brings the tasks into one guided conversation over live Human Resources data."
+        "Administrators can now manage system administrator users and security roles for both finance and operations apps and Dataverse from a single, unified experience in Power Platform admin center.",
+        "Instead of switching between the finance and operations Users and Security configuration pages and the Dataverse user and role pages, admins can add and enable users, assign and remove roles,…"
       ]
     },
     {
-      "id": "ms_a01a63c47651e189",
-      "title": "Dynamics 365 Project Operations: Activity Approvals Agent",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=578903",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
-      "category": "M365 Copilot",
-      "publishedAt": "2026-11-25T00:10:31.000Z",
-      "summary": [
-        "The Approvals Agent in Dynamics 365 Project Operations uses AI to perform an initial review of submitted time, expense, and material entries against policy documents written in…",
-        "It classifies entries as Ready for approval or Needs review, helping project managers prioritize entries that require attention."
-      ]
-    },
-    {
-      "id": "ms_aa46de1874a830a5",
-      "title": "Workflows overview (Microsoft Copilot) - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/workflows-experience/flows-overview",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-24T19:06:00.000Z",
-      "summary": [
-        "This article applies to multiple harnesses.",
-        "The harness you use affects the billing, features, and capabilities of what you build."
-      ]
-    },
-    {
-      "id": "ms_d7e69d6a182cf859",
-      "title": "Dynamics 365 Sales: Customize how Recommended Actions are prioritized with custom instructions",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581790",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
-      "category": "M365 Copilot",
-      "publishedAt": "2026-11-24T00:13:11.000Z",
-      "summary": [
-        "Administrators can customize how the Recommended Actions agent prioritizes actions by configuring natural-language instructions for individual source agents.",
-        "This gives organizations greater flexibility to align AI-generated recommendations with their sales strategies while retaining the built-in intelligence of the Recommended Actions…"
-      ]
-    },
-    {
-      "id": "ms_bbe245f7a7e03597",
+      "id": "roadmap_580889",
+      "roadmapId": "580889",
       "title": "Microsoft Copilot (Microsoft 365): The more you use Copilot in Office the better it gets",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580889",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580889",
+      "source": "Microsoft Roadmap · Excel",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: November CY2026",
       "category": "M365 Copilot",
       "publishedAt": "2026-11-24T00:13:11.000Z",
       "summary": [
         "Copilot in Word, Excel, PowerPoint, and Workspaces across Copilot App and OneNote will use memory to learn your work patterns and personalize responses.",
-        "With memory, Copilot can offer more relevant suggestions, hold the pen in a way that represents you, and adapt to your preferences over time GA date: November CY2026 Preview date:…"
+        "With memory, Copilot can offer more relevant suggestions, hold the pen in a way that represents you, and adapt to your preferences over time."
       ]
     },
     {
-      "id": "ms_ccafe15cc7fb5112",
-      "title": "Quotas and limits - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-23T19:07:00.000Z",
-      "summary": [
-        "This article includes information about Azure Bot Service skills, a code-based way to extend the capabilities of an agent in the standard harness.",
-        "Azure Bot Service skills are."
-      ]
-    },
-    {
-      "id": "ms_cf0bf3397182e351",
+      "id": "roadmap_581992",
+      "roadmapId": "581992",
       "title": "Manage workforce requests in Microsoft 365 Copilot",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581992",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=581992",
+      "moreInfoUrl": "https://learn.microsoft.com/en-us/dynamics365/customer-service/develop/workforce-mcp-tools-overview-service-agent",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "Launched",
+      "roadmapStatus": "Launched",
+      "availability": "Preview: June CY2026 · GA: July CY2026",
       "category": "M365 Copilot",
       "publishedAt": "2026-11-21T02:55:45.000Z",
       "summary": [
@@ -199,50 +88,43 @@
       ]
     },
     {
-      "id": "ms_ee6af23db17cf8cc",
-      "title": "Dynamics 365 Human Resources: Ask HR - conversational HR self-service grounded in your own worker record",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=581776",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
-      "category": "M365 Copilot",
-      "publishedAt": "2026-11-20T23:20:27.000Z",
-      "summary": [
-        "Business value Employees and managers routinely contact HR for answers their HR system already holds — how much leave they have, what their policy allows in their location, where a…",
-        "The information exists, but it is spread across separate records, so a generic answer is often wrong for the individual asking."
-      ]
-    },
-    {
-      "id": "ms_e12e03d1c5495618",
+      "id": "roadmap_570867",
+      "roadmapId": "570867",
       "title": "Work IQ: Listen",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=570867",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=570867",
+      "source": "Microsoft Roadmap · Work IQ",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: January CY2027",
       "category": "M365 Copilot",
       "publishedAt": "2026-11-20T23:20:27.000Z",
       "summary": [
         "Enable agents to listen for supported Work IQ events and respond as relevant changes occur.",
-        "GA date: January CY2027 Preview date: November CY2026 Enable agents to listen for supported Work IQ events and respond as relevant changes occur."
+        "Roadmap #570867 (In development) — Target rollout: Preview: November CY2026 · GA: January CY2027."
       ]
     },
     {
-      "id": "ms_e167f0835e4ca413",
-      "title": "Jira Cloud connector overview - Microsoft 365 Copilot connectors",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/jira-cloud-overview",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-20T21:16:00.000Z",
+      "id": "roadmap_560700",
+      "roadmapId": "560700",
+      "title": "Microsoft Teams: AI-powered notes for in-person meetings with Facilitator in Teams Rooms on Android",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=560700",
+      "source": "Microsoft Roadmap · Microsoft Teams",
+      "badgeType": "Rolling out",
+      "roadmapStatus": "Rolling out",
+      "availability": "GA: November CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-20T23:20:27.000Z",
       "summary": [
-        "The Jira Cloud Microsoft 365 Copilot connector enables your organization to index Jira Cloud issues and make them searchable in Microsoft 365 experiences, including Microsoft 365…",
-        "Build agents with the Jira Cloud connector."
+        "In addition to capturing real-time notes and meeting outcomes during scheduled or hybrid meetings, the Facilitator agent assists you with notes, decisions and actions for in-person meetings in…",
+        "Simply invite Facilitator with one tap of the room console."
       ]
     },
     {
-      "id": "ms_cc5486f148e8008f",
+      "id": "blog_cc5486f148e8008f",
       "title": "Discover and review Power Pages sites with Power Platform inventory (public preview)",
       "url": "https://www.microsoft.com/en-us/power-platform/blog/power-pages/discover-and-review-power-pages-sites-with-power-platform-inventory-public-preview/",
       "source": "Microsoft Power Platform Blog",
-      "sourceType": "Official Blog",
+      "badgeType": "Official Blog",
       "category": "Power Platform AI",
       "publishedAt": "2026-11-20T07:08:22.000Z",
       "summary": [
@@ -251,24 +133,14 @@
       ]
     },
     {
-      "id": "ms_35ef8cbc3a6bd7e8",
-      "title": "Connect your agent to an existing Model Context Protocol (MCP) server - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-20T01:04:00.000Z",
-      "summary": [
-        "There are two ways to connect your agent to an MCP server in Copilot Studio: Add the MCP server in Copilot Studio by using the MCP.",
-        "Connect your agent to an existing Model Context Protocol (MCP) server There are two ways to connect your agent to an MCP server in Copilot Studio: Add the MCP server in Copilot Studio…"
-      ]
-    },
-    {
-      "id": "ms_f69dc7a04f7983b8",
+      "id": "roadmap_580866",
+      "roadmapId": "580866",
       "title": "Microsoft Copilot Studio: Run Python code as a step in workflows",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580866",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580866",
+      "source": "Microsoft Roadmap · Microsoft Copilot Studio",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "GA: November CY2026",
       "category": "Copilot Studio",
       "publishedAt": "2026-11-19T21:30:10.000Z",
       "summary": [
@@ -277,11 +149,14 @@
       ]
     },
     {
-      "id": "ms_a13d92748865a384",
+      "id": "roadmap_580865",
+      "roadmapId": "580865",
       "title": "Microsoft Copilot Studio: Generate documents from the Agent node in workflows",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580865",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580865",
+      "source": "Microsoft Roadmap · Microsoft Copilot Studio",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "GA: November CY2026",
       "category": "Copilot Studio",
       "publishedAt": "2026-11-19T21:30:10.000Z",
       "summary": [
@@ -290,11 +165,14 @@
       ]
     },
     {
-      "id": "ms_4a7db18bfde56eff",
+      "id": "roadmap_580864",
+      "roadmapId": "580864",
       "title": "Microsoft Copilot Studio: Share workflows with co-owners for collaborative editing",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580864",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580864",
+      "source": "Microsoft Roadmap · Microsoft Copilot Studio",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "GA: December CY2026",
       "category": "Copilot Studio",
       "publishedAt": "2026-11-19T21:30:10.000Z",
       "summary": [
@@ -303,141 +181,75 @@
       ]
     },
     {
-      "id": "ms_2b8f9e50d9aaac43",
+      "id": "roadmap_580863",
+      "roadmapId": "580863",
       "title": "Microsoft Copilot Studio: Service principal owner for workflows",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580863",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580863",
+      "source": "Microsoft Roadmap · Microsoft Copilot Studio",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "GA: December CY2026",
       "category": "Copilot Studio",
       "publishedAt": "2026-11-19T21:30:10.000Z",
       "summary": [
         "Workflows can now be owned under a service principal (a Microsoft Entra app registration) instead of a named user account.",
-        "GA date: December CY2026 Workflows can now be owned under a service principal (a Microsoft Entra app registration) instead of a named user account."
+        "Roadmap #580863 (In development) — Target rollout: GA: December CY2026."
       ]
     },
     {
-      "id": "ms_e0fe4e0187d78898",
-      "title": "Microsoft Contact Center Intelligence: D365 Contact Center Admin Center users can create CCI agents",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=575277",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
-      "category": "M365 Copilot",
-      "publishedAt": "2026-11-19T00:35:27.000Z",
-      "summary": [
-        "Use the customer conversation harness agent builder to create, test, and refine AI-powered customer service agents.",
-        "Accelerate agent development with built-in tools for conversation design, orchestration, evaluation, and deployment across customer engagement channels."
-      ]
-    },
-    {
-      "id": "ms_2406173d92652196",
-      "title": "About agents powered by the Microsoft Copilot harness - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-18T19:04:00.000Z",
-      "summary": [
-        "The Microsoft Copilot harness is a redesigned authoring and runtime environment for building AI agents.",
-        "Agents created with the Microsoft Copilot harness can't be tra..."
-      ]
-    },
-    {
-      "id": "ms_378a1c323c60abb3",
-      "title": "Start building - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/authoring-first-bot",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-18T19:04:00.000Z",
-      "summary": [
-        "This article applies to multiple harnesses.",
-        "When you open Microsoft Copilot Studio, you can choose from several things to build."
-      ]
-    },
-    {
-      "id": "ms_a3483e40bf7f73e7",
+      "id": "roadmap_579968",
+      "roadmapId": "579968",
       "title": "Microsoft Copilot Studio: PPAC Reporting API",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=579968",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=579968",
+      "source": "Microsoft Roadmap · Microsoft Copilot Studio",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: January CY2027",
       "category": "Copilot Studio",
       "publishedAt": "2026-11-18T18:32:08.000Z",
       "summary": [
-        "Power Platform reporting API for Copilot credits provides customers with access to Copilot Credit usage from Copilot Studio through the Power Platform API, extending the existing…",
-        "Details of the API methods are available in the Microsoft Power Platform API reference - Power Platform API | Microsoft Learn, providing insights into usage by resource, environment,…"
+        "Power Platform reporting API for Copilot credits provides customers with access to Copilot Credit usage from Copilot Studio through the Power Platform API, extending the existing reports…",
+        "Details of the API methods are available in the Microsoft Power Platform API reference - Power Platform API | Microsoft Learn , providing insights into usage by resource, environment, user, and…"
       ]
     },
     {
-      "id": "ms_519984ebe0ed8f4b",
+      "id": "blog_519984ebe0ed8f4b",
       "title": "Business Applications in Work IQ is now generally available",
       "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/",
-      "source": "Microsoft Dynamics 365 & Agentic AI Blog",
-      "sourceType": "Official Blog",
+      "source": "Microsoft Dynamics 365 & Power Platform Blog",
+      "badgeType": "Official Blog",
       "category": "Power Platform AI",
       "publishedAt": "2026-11-18T18:00:20.000Z",
       "summary": [
-        ", grounding Microsoft Copilot and agents in Dynamics 365 and Power Platform business data, processes, and permissions.",
-        "Official Microsoft announcement published via Microsoft Dynamics 365 & Agentic AI Blog."
+        "Business Applications in Work IQ is now generally available, grounding Microsoft Copilot and agents in Dynamics 365 and Power Platform business data, processes, and permissions.",
+        "Official announcement published on Microsoft Dynamics 365 & Power Platform Blog."
       ]
     },
     {
-      "id": "ms_e883c07e931538b9",
-      "title": "Work IQ MCP overview",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-18T17:08:00.000Z",
-      "summary": [
-        "Tool categories The tools are organized into four categories: Category Tools Description Entity tools fetch, fetch_blob, create_entity, update_entity, delete_entity, do_action,…",
-        "Official Microsoft Learn documentation with configuration steps, prerequisites, and governance details."
-      ]
-    },
-    {
-      "id": "ms_9c15b53572dd4c28",
-      "title": "What's New for Microsoft 365 Copilot Developers",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/whats-new",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-18T17:08:00.000Z",
-      "summary": [
-        "What's new in Microsoft 365 Copilot exten...",
-        "Declarative agent manifest version 1.9 A new version of the declarative agent manifest schema is available."
-      ]
-    },
-    {
-      "id": "ms_1070c4a7c7ea1af2",
-      "title": "Create your first cloud flow using Copilot - Power Automate",
-      "url": "https://learn.microsoft.com/en-us/power-automate/create-cloud-flow-using-copilot",
-      "source": "Microsoft Learn · Power Platform AI & AI Builder",
-      "sourceType": "Microsoft Learn",
-      "category": "Power Platform AI",
-      "publishedAt": "2026-11-18T01:03:00.000Z",
-      "summary": [
-        "Copilot in cloud flows helps you create automation that streamlines your workflow.",
-        "The cloud flows Copilot can: Understand your intent and create a flow based on the scenario prompt you provide."
-      ]
-    },
-    {
-      "id": "ms_62bdd8fb163fe1b6",
+      "id": "roadmap_580449",
+      "roadmapId": "580449",
       "title": "Microsoft Copilot (Microsoft 365): Use Copilot to make on canvas edits on Pages",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580449",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580449",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: December CY2026",
       "category": "M365 Copilot",
       "publishedAt": "2026-11-17T22:45:29.000Z",
       "summary": [
         "Bring Copilot into the flow of collaboration on your Page, not just the chat box.",
-        "Leave comments on your Page to ask Copilot questions or request targeted edits directly, and have people and Copilot work across the Page while seeing their presence and changes GA…"
+        "Leave comments on your Page to ask Copilot questions or request targeted edits directly, and have people and Copilot work across the Page while seeing their presence and changes."
       ]
     },
     {
-      "id": "ms_d1480bc24cb1b47c",
+      "id": "roadmap_580445",
+      "roadmapId": "580445",
       "title": "Microsoft Copilot (Microsoft 365): Build interactive reports and dashboards with Pages",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=580445",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580445",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: December CY2026",
       "category": "M365 Copilot",
       "publishedAt": "2026-11-17T22:45:29.000Z",
       "summary": [
@@ -446,24 +258,14 @@
       ]
     },
     {
-      "id": "ms_610fb28e312e5509",
-      "title": "Dynamics 365 Sales: Customer Context",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=577899",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
-      "category": "M365 Copilot",
-      "publishedAt": "2026-11-17T22:45:29.000Z",
-      "summary": [
-        "Sellers and service reps lose time piecing together a customer picture from tabs, records, and reports, and still miss the signals that matter.",
-        "Account and Contact 360 delivers one AI-powered view of every account and contact, with relationship, engagement, and opportunity insights and recommended next steps."
-      ]
-    },
-    {
-      "id": "ms_f1534748ee9c0f00",
+      "id": "roadmap_577829",
+      "roadmapId": "577829",
       "title": "Microsoft Copilot (Microsoft 365): Service Agent in Microsoft 365 - your dedicated service specialist",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=577829",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=577829",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: December CY2026 · GA: December CY2027",
       "category": "M365 Copilot",
       "publishedAt": "2026-11-17T22:45:29.000Z",
       "summary": [
@@ -472,185 +274,360 @@
       ]
     },
     {
-      "id": "ms_ece8eafd380370bc",
-      "title": "Dynamics 365 Contact Center: Use after conversation presence status for wrap-up activities",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=577396",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "id": "roadmap_580440",
+      "roadmapId": "580440",
+      "title": "Dynamics 365 Sales: Plan accounts from Microsoft 365 Copilot Cowork with Sales Research Agent",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580440",
+      "source": "Microsoft Roadmap · Dynamics 365 Sales",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: December CY2026 · GA: March CY2027",
       "category": "M365 Copilot",
-      "publishedAt": "2026-11-17T22:45:29.000Z",
+      "publishedAt": "2026-11-17T20:22:13.000Z",
       "summary": [
-        "After conversation work presence is a system-generated status that's automatically set when a customer service representative is finishing tasks after a customer interaction, such as…",
-        "Instead of showing the representative as Busy or Do Not Disturb (DND), the system displays one of the following dedicated statuses: Busy – After Conversation Work DND – After…"
+        "Sellers can draft, review, and work their Dynamics 365 Sales account plans from Cowork.",
+        "Sales Research Agent brings the same account-planning experience - objectives, targets, actions, and gaps grounded in CRM data - into the place sellers already work, and changes are saved to…"
       ]
     },
     {
-      "id": "ms_ddacaffc4c8f0199",
-      "title": "copilotReportRoot: getMicrosoft365CopilotUsageUserDetail",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/api/admin-settings/reports/copilotreportroot-getmicrosoft365copilotusageuserdetail",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-17T19:47:00.000Z",
+      "id": "roadmap_570869",
+      "roadmapId": "570869",
+      "title": "Work IQ: Dynamic skills",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=570869",
+      "source": "Microsoft Roadmap · Work IQ",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: October CY2026 · GA: November CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T20:22:13.000Z",
       "summary": [
-        "APIs under the /beta version are subject to change.",
-        "Use of these APIs in production applications is not supported."
+        "Enable agents to select and use the most relevant skills dynamically for each request.",
+        "Roadmap #570869 (In development) — Target rollout: Preview: October CY2026 · GA: November CY2026."
       ]
     },
     {
-      "id": "ms_d8ce884821912e87",
-      "title": "Share agents with other users - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-17T19:03:00.000Z",
+      "id": "roadmap_570671",
+      "roadmapId": "570671",
+      "title": "Work IQ: Granular MCP policies",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=570671",
+      "source": "Microsoft Roadmap · Work IQ",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: January CY2027",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T19:53:11.000Z",
       "summary": [
-        "You can share your agents with others in either of the following ways: Grant security groups, or your whole organization, permission to chat with the agent.",
-        "Share agents with other users You can share your agents with others in either of the following ways: Grant security groups, or your whole organization, permission to chat with the…"
+        "Provide granular policies that restrict MCP access to trusted platforms, workloads, and supported operations.",
+        "Roadmap #570671 (In development) — Target rollout: Preview: November CY2026 · GA: January CY2027."
       ]
     },
     {
-      "id": "ms_3e48c1308cb3d391",
+      "id": "roadmap_580458",
+      "roadmapId": "580458",
+      "title": "Power Apps: Start SharePoint-connected canvas apps with a modern, responsive template (preview)",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580458",
+      "moreInfoUrl": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/app-from-sharepoint",
+      "source": "Microsoft Roadmap · Power Apps",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: February CY2027",
+      "category": "Power Platform AI",
+      "publishedAt": "2026-11-17T19:37:19.000Z",
+      "summary": [
+        "During public preview in early-release environments, the updated SharePoint/Microsoft Lists app-from-data experience gives makers responsive record browsing with grid and list views, plus…",
+        "It creates a standalone canvas app, not an embedded SharePoint customized form."
+      ]
+    },
+    {
+      "id": "roadmap_580457",
+      "roadmapId": "580457",
+      "title": "Power Apps: Create responsive, multi-column forms for SharePoint lists (preview)",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580457",
+      "moreInfoUrl": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/sharepoint-form-integration",
+      "source": "Microsoft Roadmap · Power Apps",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: February CY2027",
+      "category": "Power Platform AI",
+      "publishedAt": "2026-11-17T19:05:12.000Z",
+      "summary": [
+        "The public preview of SharePoint Customize Forms introduces a responsive, multi-column starting layout for new forms in eligible commercial SharePoint tenants.",
+        "Makers can customize these forms while preserving their connection to SharePoint list actions."
+      ]
+    },
+    {
+      "id": "roadmap_580456",
+      "roadmapId": "580456",
+      "title": "Power Apps: New canvas controls - Card gallery, Persona, Avatar group, and Metrics card",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580456",
+      "moreInfoUrl": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/modern-controls/modern-controls-reference",
+      "source": "Microsoft Roadmap · Power Apps",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "GA: January CY2027",
+      "category": "Power Platform AI",
+      "publishedAt": "2026-11-17T19:05:12.000Z",
+      "summary": [
+        "The following controls for canvas apps are reaching general availability:.",
+        "These controls provide reusable patterns for responsive record cards, individual and grouped identities, and key metrics."
+      ]
+    },
+    {
+      "id": "roadmap_580454",
+      "roadmapId": "580454",
+      "title": "Power Apps: Browse data with automatic loading and numbered pages in Data Grid",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580454",
+      "moreInfoUrl": "https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/controls/modern-controls/modern-control-data-grid",
+      "source": "Microsoft Roadmap · Power Apps",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "GA: December CY2026",
+      "category": "Power Platform AI",
+      "publishedAt": "2026-11-17T19:05:12.000Z",
+      "summary": [
+        "Makers can configure the modern Data Grid in canvas apps to load more records automatically as users scroll or display numbered pages with a configurable page size.",
+        "Existing apps retain their current behavior unless makers enable pagination."
+      ]
+    },
+    {
+      "id": "roadmap_580869",
+      "roadmapId": "580869",
+      "title": "Microsoft Copilot (Microsoft 365): Copilot Workspaces - Updated workspace memory",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580869",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: December CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
+      "summary": [
+        "With Work IQ, Copilot can now retain useful context from how you work in a workspace so future responses are more relevant, consistent, and personalized.",
+        "Copilot can use saved memory such as workspace details, working preferences, and recurring instructions to reduce repeated setup and help you continue work more efficiently across workspace…"
+      ]
+    },
+    {
+      "id": "roadmap_579979",
+      "roadmapId": "579979",
+      "title": "Power Apps: Build model-driven apps with Copilot Cowork",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=579979",
+      "source": "Microsoft Roadmap · Power Apps",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: January CY2027",
+      "category": "Power Platform AI",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
+      "summary": [
+        "Information workers can now use model-app-builder skill in Copilot Cowork to create and refine model-driven apps from natural-language requirements.",
+        "Cowork turns a business scenario into an app specification and build plan for review before creating the model-driven app and its supporting Power Apps and Microsoft Dataverse artifacts."
+      ]
+    },
+    {
+      "id": "roadmap_579978",
+      "roadmapId": "579978",
+      "title": "Dynamics 365 Sales: An agentic home for all sales AI",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=579978",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: December CY2026 · GA: January CY2027",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
+      "summary": [
+        "When sellers open Dynamics 365 Sales, they can land in Sales agent: an agentic home for all sales AI instead of a traditional dashboard.",
+        "Structured workflows in Sales agent bring agent recommendations and customer-engagement preparation together, giving sellers one place to understand what needs attention and what to do next…"
+      ]
+    },
+    {
+      "id": "roadmap_579910",
+      "roadmapId": "579910",
+      "title": "Power Automate: Desktop flow libraries",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=579910",
+      "source": "Microsoft Roadmap · Power Automate",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: January CY2027 · GA: March CY2027",
+      "category": "Power Platform AI",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
+      "summary": [
+        "Power Automate will introduce desktop flow libraries, enabling makers to create and publish libraries with reusable automation building blocks (subflows) that can be used across multiple…",
+        "Makers can centralize commonly used automation logic in libraries and reuse it across their solutions, reducing duplication, simplifying maintenance, and promoting consistent automation…"
+      ]
+    },
+    {
+      "id": "roadmap_579907",
+      "roadmapId": "579907",
+      "title": "Power Automate: Bring Your Own Connection in attended/unattended cloud triggered runs",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=579907",
+      "source": "Microsoft Roadmap · Power Automate",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "GA: March CY2027",
+      "category": "Power Platform AI",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
+      "summary": [
+        "This functionality allows you to bring your own connections in shared desktop flows that include connector operations and need to run in attended or unattended mode, eliminating the need for…",
+        "Roadmap #579907 (In development) — Target rollout: GA: March CY2027."
+      ]
+    },
+    {
+      "id": "roadmap_579906",
+      "roadmapId": "579906",
+      "title": "Power Automate: Self-healing",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=579906",
+      "source": "Microsoft Roadmap · Power Automate",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: April CY2026 · GA: March CY2027",
+      "category": "Power Platform AI",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
+      "summary": [
+        "Self-healing is an agentic feature that improves the resilience of desktop flows by recovering from UI or web automation failures.",
+        "When an existing selector can no longer locate the intended UI element, Power Automate for desktop uses AI to identify the element and generate an alternative selector."
+      ]
+    },
+    {
+      "id": "roadmap_579905",
+      "roadmapId": "579905",
+      "title": "Microsoft Copilot (Microsoft 365): AI and Copilot Upskilling Nudges in Microsoft Teams by Learning Agent",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=579905",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: December CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
+      "summary": [
+        "Learning Agent proactively delivers personalized AI and Copilot upskilling notifications through Microsoft Teams, helping users discover relevant learning opportunities in their flow of work.",
+        "These notifications are tailored to users' roles, Copilot adoption stages, and usage patterns, guiding them toward practical scenarios and skills they can apply in everyday tasks."
+      ]
+    },
+    {
+      "id": "roadmap_579889",
+      "roadmapId": "579889",
       "title": "Microsoft Copilot (Microsoft 365): Copilot Workspaces updates",
-      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=579889",
-      "source": "Microsoft 365 Official Roadmap",
-      "sourceType": "Roadmap",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=579889",
+      "moreInfoUrl": "https://support.microsoft.com/en-us/microsoft-365-copilot/copilot-notebooks-to-copilot-workspaces",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: December CY2026",
       "category": "M365 Copilot",
       "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
         "With new Copilot Workspaces updates, Work IQ can suggest relevant workspaces based on current workstreams to help people get started quickly.",
-        "Once in a workspace, team members can work together on shared documents while Copilot connects the dots across the work, surfacing what changed, what remains unresolved, and which…"
+        "Once in a workspace, team members can work together on shared documents while Copilot connects the dots across the work, surfacing what changed, what remains unresolved, and which actions need…"
       ]
     },
     {
-      "id": "ms_d2cdba0434cfc5f6",
-      "title": "Usage-Based Billing and Cost Management for Copilot Credits",
-      "url": "https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-17T18:16:00.000Z",
+      "id": "roadmap_577548",
+      "roadmapId": "577548",
+      "title": "Microsoft Copilot (Microsoft 365): Agent 365 Business Analytics experience",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=577548",
+      "source": "Microsoft Roadmap · Microsoft Viva",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: November CY2026 · GA: December CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
-        "Services managed by usage-based billing in the Microsoft admin center now include: Microsoft 365 Copilot For more information, see Cowork (Copilot license required) Copilot Cowork…",
-        "Official Microsoft Learn documentation with configuration steps, prerequisites, and governance details."
+        "Agent 365 Business Analytics brings AI spend, usage, and value together in one place, helping leaders understand where AI investment is going, what value it’s delivering, and where to invest…",
+        "Explore cost across services, models, agents, and users, understand the business use cases AI supports and the value it creates, and forecast future spend to make more informed investment…"
       ]
     },
     {
-      "id": "ms_6ad60764022258f0",
-      "title": "Copilot Code overview (Frontier)",
-      "url": "https://learn.microsoft.com/en-us/copilot/code/overview",
-      "source": "Microsoft Learn · Power Platform AI & AI Builder",
-      "sourceType": "Microsoft Learn",
-      "category": "Power Platform AI",
-      "publishedAt": "2026-11-17T17:59:00.000Z",
+      "id": "roadmap_572674",
+      "roadmapId": "572674",
+      "title": "Microsoft Teams: Work IQ Real Time Transcription for Meetings and Calls",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=572674",
+      "source": "Microsoft Roadmap · Microsoft Teams",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: December CY2026 · GA: January CY2027",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
-        "This is a preview feature provided under Microsoft Product Terms.",
-        "Preview features may have restricted functionality and may not be released for general availability."
+        "Work IQ enables authorized applications and AI agents to access transcript content from supported Microsoft Teams meetings and calls as conversations unfold.",
+        "Through Model Context Protocol (MCP), developers can combine live conversation context with business data to build experiences such as contextual recommendations, customer-support assistance,…"
       ]
     },
     {
-      "id": "ms_7231801d1d33b571",
-      "title": "Security and governance - Microsoft Copilot Studio",
-      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance",
-      "source": "Microsoft Learn · Copilot Studio",
-      "sourceType": "Microsoft Learn",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-17T01:03:00.000Z",
+      "id": "roadmap_571887",
+      "roadmapId": "571887",
+      "title": "Microsoft Copilot (Microsoft 365): Copilot Code",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=571887",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: October CY2026 · GA: December CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
-        "Key concepts - Copilot Studio security and governance Copilot Studio follows a number of security and governance controls and processes, including geographic data residency, data loss…",
-        "Official Microsoft Learn documentation with configuration steps, prerequisites, and governance details."
+        "Copilot Code is a new AI-powered coding experience in Microsoft Copilot that helps people turn ideas into working software, starting from the work they already do and building through natural…",
+        "Projects can be published as managed apps on Copilot Managed Runtime with IT in control, and can optionally extend when connected to GitHub repositories and pull requests for review and further…"
       ]
     },
     {
-      "id": "ms_7332539807cc8bec",
-      "title": "Microsoft 365 Copilot APIs Overview",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copilot-apis-overview",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-16T23:05:00.000Z",
+      "id": "roadmap_571885",
+      "roadmapId": "571885",
+      "title": "Word: legal plugin",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=571885",
+      "source": "Microsoft Roadmap · Word",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: April CY2026 · GA: December CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
-        "The Microsoft 365 Copilot APIs enable you to securely access Microsoft 365 Copilot capabilities in your own applications and custom engine agents, while aligning with compliance…",
-        "Whether you're building a custom engine agent for Microsoft."
+        "Understand, summarize, edit, review and draft legal documents with Copilot in Word.",
+        "Roadmap #571885 (In development) — Target rollout: Preview: April CY2026 · GA: December CY2026."
       ]
     },
     {
-      "id": "ms_3e5c01be568cd141",
-      "title": "Microsoft Work IQ CLI",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/cli",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-16T23:05:00.000Z",
+      "id": "roadmap_577841",
+      "roadmapId": "577841",
+      "title": "Microsoft Copilot (Microsoft 365): Copilot app mode handoffs",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=577841",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "Rolling out",
+      "roadmapStatus": "Rolling out",
+      "availability": "GA: November CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
-        "Microsoft Work IQ is a command-line interface (CLI) and Model Context Protocol (MCP) server that connects AI assistants to your Microsoft 365 Copilot data.",
-        "Supportability After the General Availability of Work IQ on June 16, 2026, all customers using preview versions of Work IQ."
+        "The Chat experience in the Copilot app will suggest a better-fit mode based on the user's prompt, if applicable.",
+        "For example, it will suggest Cowork or other supported modes as they become available."
       ]
     },
     {
-      "id": "ms_308d9ee5a9531c43",
-      "title": "Custom Engine Agents for Microsoft 365",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/overview-custom-engine-agent",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-16T23:05:00.000Z",
+      "id": "roadmap_567007",
+      "roadmapId": "567007",
+      "title": "Outlook: New Copilot entry point in Classic Outlook",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=567007",
+      "source": "Microsoft Roadmap · Outlook",
+      "badgeType": "Rolling out",
+      "roadmapStatus": "Rolling out",
+      "availability": "GA: November CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
-        "overview Work IQ Dev Tools is recommended for supported pro-code declarative-agent and plugin scenarios, but it doesn't target custom engine agents.",
-        "Custom engine agents expand the capabilities of Microsoft 365 Copilot by allowing organizations to build."
+        "We've introduced a new experience for Copilot in the apps—a consistent entry point across apps that sits above your work and understands the context beneath it.",
+        "Rather than scattering touchpoints across the interface, it anchors Copilot as one connected system across Microsoft 365, surfacing relevant actions that help you stay in flow."
       ]
     },
     {
-      "id": "ms_c8947497b481e239",
-      "title": "Extend Microsoft 365 Copilot with Plugins",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-16T23:05:00.000Z",
+      "id": "roadmap_565216",
+      "roadmapId": "565216",
+      "title": "Microsoft Teams: Intelligent call delegation",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=565216",
+      "source": "Microsoft Roadmap · Microsoft Teams",
+      "badgeType": "Rolling out",
+      "roadmapStatus": "Rolling out",
+      "availability": "GA: November CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:34:37.000Z",
       "summary": [
-        "Build and manage plugins for Microsoft 365 Copilot, from planning through publishing and retirement.",
-        "Compare plugins and Copilot-powered apps Browse the Copilot Plugin Catalog How-To Guide Plan your plugin Choose capabilities Choose development tools Build or reuse How-To Guide…"
-      ]
-    },
-    {
-      "id": "ms_b7b1d941311ae364",
-      "title": "Known Issues in Microsoft 365 Copilot Extensibility",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/known-issues",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-16T23:05:00.000Z",
-      "summary": [
-        "Known issues This article provides information about known issues related to Microsoft 365 Copilot extensibility and any potential workarounds.",
-        "Plugins For package layout and Cowork-specific troubleshooting, see Build plugins for Copilot Cowork."
-      ]
-    },
-    {
-      "id": "ms_77b06b6d05c3f843",
-      "title": "What's New Archive for Microsoft 365 Copilot Extensibility",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/whats-new-history",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-16T23:05:00.000Z",
-      "summary": [
-        "Find out what's new in Microsoft 365 Copilot extensibility, including plugins, declarative agents, custom engine agents, connectors, and more.",
-        "Official Microsoft Learn documentation with configuration steps, prerequisites, and governance details."
-      ]
-    },
-    {
-      "id": "ms_e5c09d19e5707e84",
-      "title": "Federated connectors overview - Microsoft 365 Copilot connectors",
-      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview",
-      "source": "Microsoft Learn · M365 Copilot Release Notes & Docs",
-      "sourceType": "Microsoft Learn",
-      "category": "Microsoft Learn Docs",
-      "publishedAt": "2026-11-16T20:48:00.000Z",
-      "summary": [
-        "Work IQ Dev Tools (preview) - Work IQ Dev Tools (wiqd) are experimental, prerelease tools for building, validating, provisioning, packaging, publishing, evaluating, and monitoring…",
-        "Federated connectors overview Work IQ Dev Tools (preview) - Work IQ Dev Tools (wiqd) are experimental, prerelease tools for building, validating, provisioning, packaging, publishing,…"
+        "Incoming Teams calls don't wait for a break in your day.",
+        "Intelligent call delegation provides AI-powered calling assistance so you can focus on the conversations that matter most."
       ]
     }
   ]

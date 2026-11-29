@@ -1,21 +1,27 @@
 import { useEffect, useState } from 'react';
 import type {
   RadarUpdate,
-  SourceType,
   SyncStatusMetadata,
+  UpdateBadgeType,
   UpdateCategory,
 } from '../types/radar';
 
 interface RawRadarJson {
   lastRefreshedAt?: string;
+  windowStartAt?: string;
+  windowEndAt?: string;
   lookbackDays?: number;
   itemsSynced?: number;
   updates?: Array<{
     id: string;
+    roadmapId?: string;
     title: string;
     url: string;
+    moreInfoUrl?: string;
     source: string;
-    sourceType?: SourceType;
+    badgeType?: UpdateBadgeType;
+    roadmapStatus?: string;
+    availability?: string;
     category: UpdateCategory;
     publishedAt: string;
     summary: string[];
@@ -33,13 +39,20 @@ const VALID_CATEGORIES = new Set<UpdateCategory>([
   'M365 Copilot',
   'Copilot Studio',
   'Power Platform AI',
-  'Microsoft Learn Docs',
 ]);
+
+function parseValidDate(raw?: string): Date | null {
+  if (!raw) return null;
+  const d = new Date(raw);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
 
 export function useRadarData(): UseRadarDataResult {
   const [updates, setUpdates] = useState<RadarUpdate[]>([]);
   const [syncStatus, setSyncStatus] = useState<SyncStatusMetadata>({
     lastRefreshedAt: null,
+    windowStartAt: null,
+    windowEndAt: null,
     lookbackDays: 14,
     itemsSynced: null,
   });
@@ -63,15 +76,19 @@ export function useRadarData(): UseRadarDataResult {
         const mapped: RadarUpdate[] = [];
         for (const item of payload.updates ?? []) {
           if (!VALID_CATEGORIES.has(item.category)) continue;
-          const parsedDate = new Date(item.publishedAt);
-          if (Number.isNaN(parsedDate.getTime())) continue;
+          const parsedDate = parseValidDate(item.publishedAt);
+          if (!parsedDate) continue;
 
           mapped.push({
             id: item.id,
+            roadmapId: item.roadmapId,
             title: item.title,
             url: item.url,
+            moreInfoUrl: item.moreInfoUrl,
             source: item.source,
-            sourceType: item.sourceType ?? 'Official Blog',
+            badgeType: item.badgeType ?? 'New on Roadmap',
+            roadmapStatus: item.roadmapStatus,
+            availability: item.availability,
             category: item.category,
             publishedAt: parsedDate,
             summary: Array.isArray(item.summary) ? item.summary.slice(0, 2) : [],
@@ -80,14 +97,11 @@ export function useRadarData(): UseRadarDataResult {
 
         mapped.sort((a, b) => b.publishedAt.getTime() - a.publishedAt.getTime());
 
-        const refreshedDate = payload.lastRefreshedAt
-          ? new Date(payload.lastRefreshedAt)
-          : null;
-
         setUpdates(mapped);
         setSyncStatus({
-          lastRefreshedAt:
-            refreshedDate && !Number.isNaN(refreshedDate.getTime()) ? refreshedDate : null,
+          lastRefreshedAt: parseValidDate(payload.lastRefreshedAt),
+          windowStartAt: parseValidDate(payload.windowStartAt),
+          windowEndAt: parseValidDate(payload.windowEndAt),
           lookbackDays: payload.lookbackDays ?? 14,
           itemsSynced: payload.itemsSynced ?? mapped.length,
         });
@@ -95,7 +109,7 @@ export function useRadarData(): UseRadarDataResult {
       } catch (err) {
         if (cancelled) return;
         console.error('Failed to load radar-data.json:', err);
-        setError('Kon de officiële Microsoft-updates niet laden. Draai `npm run sync` om de data te verversen.');
+        setError('Kon de officiële Microsoft Roadmap-updates niet laden.');
       } finally {
         if (!cancelled) {
           setIsLoading(false);
