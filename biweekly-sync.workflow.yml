@@ -1,0 +1,50 @@
+name: Biweekly Microsoft Radar Sync
+
+on:
+  schedule:
+    # Ververst automatisch elke 14 dagen om 08:00 UTC
+    - cron: '0 8 */14 * *'
+  workflow_dispatch: # Handmatig met 1 klik te starten in het Actions-tabblad
+
+permissions:
+  contents: write
+
+concurrency:
+  group: radar-biweekly-sync
+  cancel-in-progress: false
+
+jobs:
+  sync-microsoft-feeds:
+    name: Fetch Official Microsoft RSS & Learn Docs
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Sync official Microsoft updates into public/data/radar-data.json
+        run: npm run sync
+
+      - name: Verify production build
+        run: npm run build
+
+      - name: Commit updated radar-data.json (works in Private & Public repos)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/radar-data.json
+          if git diff --staged --quiet; then
+            echo "Geen wijzigingen in radar-data.json."
+          else
+            git commit -m "chore(data): biweekly official Microsoft radar sync"
+            git push
+          fi

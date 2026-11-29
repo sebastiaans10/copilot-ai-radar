@@ -1,0 +1,254 @@
+{
+  "lastRefreshedAt": "2026-11-29T18:16:14.626Z",
+  "lookbackDays": 14,
+  "itemsSynced": 19,
+  "updates": [
+    {
+      "id": "ms_856e73008d47b72c",
+      "title": "Skills overview for agents (Microsoft Copilot) - Microsoft Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/skills-overview",
+      "source": "Microsoft Learn · Copilot Studio Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-27T19:03:00.000Z",
+      "summary": [
+        "Agent skills are packages of instructions, scripts, and resources that give agents specialized capabilities and domain expertise.",
+        "Unlike tools, which connect to external services, skills are self-contained sets of instructions and logic that you can."
+      ]
+    },
+    {
+      "id": "ms_0cd21f6740127562",
+      "title": "Agents overview - Microsoft Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-overview",
+      "source": "Microsoft Learn · Power Platform & AI Builder Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Microsoft Learn Docs",
+      "publishedAt": "2026-11-27T19:03:00.000Z",
+      "summary": [
+        "Agents in Microsoft Copilot Studio are AI-powered assistants that understand your business context and take action on your behalf.",
+        "You build agents on one of three harnesses: the Microsoft Copilot harness for reasoning-heavy, multistep work, the Customer Conversation harness for."
+      ]
+    },
+    {
+      "id": "ms_6142e7f67e1724ba",
+      "title": "Deploy the unified Microsoft Copilot application",
+      "url": "https://learn.microsoft.com/en-us/windows/client-management/deploy-unified-copilot-app",
+      "source": "Microsoft Learn · M365 Copilot Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Microsoft Learn Docs",
+      "publishedAt": "2026-11-27T18:32:00.000Z",
+      "summary": [
+        "Note The Microsoft 365 Copilot app is now called Microsoft Copilot.",
+        "Note If you have the AutoUpdateCheckPeriodMinutes policy set to 0, you won't be ..."
+      ]
+    },
+    {
+      "id": "ms_a743a18fb4071e1e",
+      "title": "Microsoft Viva: Access Management for Copilot Analytics",
+      "url": "https://www.microsoft.com/microsoft-365/roadmap?id=578862",
+      "source": "Microsoft 365 Roadmap (Copilot)",
+      "sourceType": "Roadmap",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-26T00:16:54.000Z",
+      "summary": [
+        "Admins can now manage who has access to Viva Insights - Copilot Analytics, and what they can do, directly in the product.",
+        "The new Access Management experience brings role assignment and permissions into one place for Global administrators, AI administrators and Viva Insights administrators, instead of…"
+      ]
+    },
+    {
+      "id": "ms_9cfc4171e50f0cdb",
+      "title": "Partner Center announcements - Partner Center announcements",
+      "url": "https://learn.microsoft.com/en-us/partner-center/announcements/",
+      "source": "Microsoft Learn · M365 Copilot Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Microsoft Learn Docs",
+      "publishedAt": "2026-11-25T23:04:00.000Z",
+      "summary": [
+        "Workspace November 2026 announcements Announced General Ignite recap: AI Business Solutions November 25 General Defender for IoT OT security deprecation November 25 General Act on new…",
+        "Workspace November 2026 announcements Announced General Ignite recap: AI Business Solutions November 25 General Defender for IoT OT security deprecation November 25 General Act on new…"
+      ]
+    },
+    {
+      "id": "ms_2b2fc5582777c966",
+      "title": "Microsoft Graph documentation",
+      "url": "https://learn.microsoft.com/en-us/graph/",
+      "source": "Microsoft Learn · M365 Copilot Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Microsoft Learn Docs",
+      "publishedAt": "2026-11-25T02:29:00.000Z",
+      "summary": [
+        "Microsoft Graph is the gateway to data and intelligence in Microsoft 365.",
+        "Use Microsoft Graph to build intelligent apps, derive insights and analytics, and extend Microsoft 365 experiences."
+      ]
+    },
+    {
+      "id": "ms_ec888edd996a6562",
+      "title": "Select a primary AI model for your agent - Microsoft Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-select-agent-model",
+      "source": "Microsoft Learn · Copilot Studio Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-25T01:03:00.000Z",
+      "summary": [
+        "Note This article describes features used in agents or agent flows powered by the standard harness.",
+        "In Microsoft Copilot Studio, the primary AI model you select for your agent powers generative orchestration."
+      ]
+    },
+    {
+      "id": "ms_ccafe15cc7fb5112",
+      "title": "Quotas and limits - Microsoft Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-quotas",
+      "source": "Microsoft Learn · Copilot Studio Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-23T19:07:00.000Z",
+      "summary": [
+        "Note This article describes features used in agents or agent flows powered by the standard harness.",
+        "Important This article includes information about Azure Bot Service skills, a code-based way to extend the capabilities of an agent in the standard harness."
+      ]
+    },
+    {
+      "id": "ms_cc5486f148e8008f",
+      "title": "Discover and review Power Pages sites with Power Platform inventory (public preview)",
+      "url": "https://www.microsoft.com/en-us/power-platform/blog/power-pages/discover-and-review-power-pages-sites-with-power-platform-inventory-public-preview/",
+      "source": "Microsoft Power Platform Blog",
+      "sourceType": "Official Blog",
+      "category": "Power Platform AI",
+      "publishedAt": "2026-11-20T07:08:22.000Z",
+      "summary": [
+        "Support for Power Pages sites in Power Platform inventory is now in public preview.",
+        "Administrators can now discover and review sites across environments in one place, alongside apps, flows, and agents."
+      ]
+    },
+    {
+      "id": "ms_35ef8cbc3a6bd7e8",
+      "title": "Connect your agent to an existing Model Context Protocol (MCP) server - Microsoft Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/mcp-add-existing-server-to-agent",
+      "source": "Microsoft Learn · Copilot Studio Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-20T01:04:00.000Z",
+      "summary": [
+        "Note This article describes features used in agents or agent flows powered by the standard harness.",
+        "There are two ways to connect your agent to an MCP server in Copilot Studio: Add the MCP server in Copilot Studio by using the MCP."
+      ]
+    },
+    {
+      "id": "ms_2406173d92652196",
+      "title": "About agents powered by the Microsoft Copilot harness - Microsoft Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview",
+      "source": "Microsoft Learn · Copilot Studio Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-18T19:04:00.000Z",
+      "summary": [
+        "The Microsoft Copilot harness is a redesigned authoring and runtime environment for building AI agents.",
+        "Agents created with the Microsoft Copilot harness can't be tra..."
+      ]
+    },
+    {
+      "id": "ms_e883c07e931538b9",
+      "title": "Work IQ MCP overview",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/overview",
+      "source": "Microsoft Learn · M365 Copilot Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Microsoft Learn Docs",
+      "publishedAt": "2026-11-18T17:08:00.000Z",
+      "summary": [
+        "The Work IQ MCP server exposes Microsoft 365 intelligence capabilities and connected enterprise sources to AI agents through the Model Context Protocol (MCP).",
+        "It provides tools that enable agents to read, create, update, and delete entities across Microsoft 365 and connected."
+      ]
+    },
+    {
+      "id": "ms_ba3e1e13bbf2b22f",
+      "title": "Official Microsoft Power Platform documentation - Power Platform",
+      "url": "https://learn.microsoft.com/en-us/power-platform/",
+      "source": "Microsoft Learn · Copilot Studio Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-18T07:04:00.000Z",
+      "summary": [
+        "Microsoft Power Platform documentation Explore documentation, training, and videos for Microsoft Power Platform.",
+        "What's new What's new in Power Platform."
+      ]
+    },
+    {
+      "id": "ms_d8ce884821912e87",
+      "title": "Share agents with other users - Microsoft Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-share-bots",
+      "source": "Microsoft Learn · Copilot Studio Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-17T19:03:00.000Z",
+      "summary": [
+        "Note This article describes features used in agents or agent flows powered by the standard harness.",
+        "You can share your agents with others in either of the following ways: Grant security groups, or your whole organization, permission to chat with the agent."
+      ]
+    },
+    {
+      "id": "ms_d2cdba0434cfc5f6",
+      "title": "Usage-Based Billing and Cost Management for Copilot Credits",
+      "url": "https://learn.microsoft.com/en-us/copilot/plan/usage-based-billing-overview-copilot-credits",
+      "source": "Microsoft Learn · Copilot Studio Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-17T18:16:00.000Z",
+      "summary": [
+        "Understand usage-based billing and cost management for Copilot Credits Microsoft's usage-based billing model charges customers based on actual usage, measured in Copilot Credits.",
+        "This model complements fixed subscription licensing with a flexible payment option that aligns to actual usage."
+      ]
+    },
+    {
+      "id": "ms_7231801d1d33b571",
+      "title": "Security and governance - Microsoft Copilot Studio",
+      "url": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/security-and-governance",
+      "source": "Microsoft Learn · Copilot Studio Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-17T01:03:00.000Z",
+      "summary": [
+        "Key concepts - Copilot Studio security and governance Copilot Studio follows a number of security and governance controls and processes, including geographic data residency, data loss…",
+        "Key concepts - Copilot Studio security and governance Copilot Studio follows a number of security and governance controls and processes, including geographic data residency, data loss…"
+      ]
+    },
+    {
+      "id": "ms_3e5c01be568cd141",
+      "title": "Microsoft Work IQ CLI",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/cli",
+      "source": "Microsoft Learn · M365 Copilot Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Microsoft Learn Docs",
+      "publishedAt": "2026-11-16T23:05:00.000Z",
+      "summary": [
+        "Microsoft Work IQ is a command-line interface (CLI) and Model Context Protocol (MCP) server that connects AI assistants to your Microsoft 365 Copilot data.",
+        "Supportability After the General Availability of Work IQ on June 16, 2026, all customers using preview versions of Work IQ."
+      ]
+    },
+    {
+      "id": "ms_7332539807cc8bec",
+      "title": "Microsoft 365 Copilot APIs Overview",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/copilot-apis-overview",
+      "source": "Microsoft Learn · M365 Copilot Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Microsoft Learn Docs",
+      "publishedAt": "2026-11-16T23:05:00.000Z",
+      "summary": [
+        "The Microsoft 365 Copilot APIs enable you to securely access Microsoft 365 Copilot capabilities in your own applications and custom engine agents, while aligning with compliance…",
+        "Whether you're building a custom engine agent for Microsoft."
+      ]
+    },
+    {
+      "id": "ms_e5c09d19e5707e84",
+      "title": "Federated connectors overview - Microsoft 365 Copilot connectors",
+      "url": "https://learn.microsoft.com/en-us/microsoft-365/copilot/connectors/federated-connectors-overview",
+      "source": "Microsoft Learn · M365 Copilot Docs",
+      "sourceType": "Microsoft Learn",
+      "category": "Microsoft Learn Docs",
+      "publishedAt": "2026-11-16T20:48:00.000Z",
+      "summary": [
+        "Important Work IQ Dev Tools (preview) - Work IQ Dev Tools (wiqd) are experimental, prerelease tools for building, validating, provisioning, packaging, publishing, evaluating, and…",
+        "Federated connectors overview Important Work IQ Dev Tools (preview) - Work IQ Dev Tools (wiqd) are experimental, prerelease tools for building, validating, provisioning, packaging,…"
+      ]
+    }
+  ]
+}
