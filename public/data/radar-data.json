@@ -1,9 +1,9 @@
 {
-  "lastRefreshedAt": "2026-11-29T18:59:53.620Z",
-  "windowStartAt": "2026-11-15T18:59:53.620Z",
-  "windowEndAt": "2026-11-29T18:59:53.620Z",
+  "lastRefreshedAt": "2026-11-30T07:18:07.172Z",
+  "windowStartAt": "2026-11-16T07:18:07.172Z",
+  "windowEndAt": "2026-11-30T07:18:07.172Z",
   "lookbackDays": 14,
-  "itemsSynced": 39,
+  "itemsSynced": 54,
   "updates": [
     {
       "id": "roadmap_581895",
@@ -36,6 +36,19 @@
       "summary": [
         "Power Apps model-driven apps are now available as Business Apps in Work IQ.",
         "They can be accessed through the Work IQ (Preview) tool in Copilot Studio or through a natural-language chat experience powered by Work IQ MCP."
+      ]
+    },
+    {
+      "id": "blog_aef3ea3ed412f57a",
+      "title": "How to manage costs for Copilot Studio agents",
+      "url": "https://techcommunity.microsoft.com/t5/copilot-studio-blog/how-to-manage-costs-for-copilot-studio-agents/ba-p/4576413",
+      "source": "Microsoft Copilot Studio Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-26T00:09:11.000Z",
+      "summary": [
+        "The Microsoft Copilot harness gives agents deeper reasoning: they can plan multistep work and adapt as they go, so an agent can take on a task like researching a customer issue across several…",
+        "Its introduction also adds to a broader shift toward usage-based billing in Copilot Studio."
       ]
     },
     {
@@ -120,7 +133,20 @@
       ]
     },
     {
-      "id": "blog_cc5486f148e8008f",
+      "id": "blog_82806f7466e5031b",
+      "title": "Available today: OpenAI's GPT-6.2 Sol and GPT-6.2 Astra in Microsoft Copilot",
+      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/available-today-openai-s-gpt-6-2-sol-and-gpt-6-2-astra-in/ba-p/4574229",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-20T20:07:04.000Z",
+      "summary": [
+        "OpenAI's GPT-6.2 Sol and GPT-6.2 Astra are now joining the frontier models available in Microsoft Copilot, giving customers more choice as they delegate more complex tasks to AI.",
+        "With both models in Copilot, you can match the model to the work in front of you, from a draft in Word to a multi-step task you hand off in Copilot Cowork, and spend your time reviewing results…"
+      ]
+    },
+    {
+      "id": "blog_ef82fcc4b48f24c1",
       "title": "Discover and review Power Pages sites with Power Platform inventory (public preview)",
       "url": "https://www.microsoft.com/en-us/power-platform/blog/power-pages/discover-and-review-power-pages-sites-with-power-platform-inventory-public-preview/",
       "source": "Microsoft Power Platform Blog",
@@ -197,6 +223,22 @@
       ]
     },
     {
+      "id": "roadmap_575277",
+      "roadmapId": "575277",
+      "title": "Microsoft Contact Center Intelligence: D365 Contact Center Admin Center users can create CCI agents",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=575277",
+      "source": "Microsoft Roadmap · Microsoft Contact Center Intelligence",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: October CY2026 · GA: November CY2026",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-19T00:35:27.000Z",
+      "summary": [
+        "Use the customer conversation harness agent builder to create, test, and refine AI-powered customer service agents.",
+        "Accelerate agent development with built-in tools for conversation design, orchestration, evaluation, and deployment across customer engagement channels."
+      ]
+    },
+    {
       "id": "roadmap_579968",
       "roadmapId": "579968",
       "title": "Microsoft Copilot Studio: PPAC Reporting API",
@@ -213,7 +255,7 @@
       ]
     },
     {
-      "id": "blog_519984ebe0ed8f4b",
+      "id": "blog_5d844bb931a54c28",
       "title": "Business Applications in Work IQ is now generally available",
       "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/",
       "source": "Microsoft Dynamics 365 & Power Platform Blog",
@@ -223,6 +265,45 @@
       "summary": [
         "Business Applications in Work IQ is now generally available, grounding Microsoft Copilot and agents in Dynamics 365 and Power Platform business data, processes, and permissions.",
         "Official announcement published on Microsoft Dynamics 365 & Power Platform Blog."
+      ]
+    },
+    {
+      "id": "blog_29446f3bec51eb92",
+      "title": "The End of Starting Over: How Work IQ helps Copilot understand you and your work",
+      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/the-end-of-starting-over-how-work-iq-helps-copilot-understand/ba-p/4571169",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-18T16:08:44.000Z",
+      "summary": [
+        "As Copilot and agents become part of your everyday work, you increasingly rely on them to help you complete tasks, make decisions, and move work forward.",
+        "Just as you expect colleagues to understand your preferences, ways of working, and the context behind what you're doing, you need AI to build that same understanding."
+      ]
+    },
+    {
+      "id": "blog_1d876f5c8162fee7",
+      "title": "Office at Ignite 2026: From apps to agentic system of work",
+      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/office-at-ignite-2026-from-apps-to-agentic-system-of-work/ba-p/4572226",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-18T16:03:32.000Z",
+      "summary": [
+        "Work no longer happens in a silo.",
+        "A single project can start as a question in an AI chat, become a Word draft, turn into a PowerPoint deck, and end as a decision in an email thread."
+      ]
+    },
+    {
+      "id": "blog_8ee2fa72cef00198",
+      "title": "Build and manage business processes with Microsoft Copilot Studio",
+      "url": "https://www.microsoft.com/en-us/copilot/blog/copilot-studio/build-and-manage-business-processes-with-microsoft-copilot-studio/",
+      "source": "Microsoft Copilot Studio Blog (Newest)",
+      "badgeType": "Official Blog",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-18T16:00:00.000Z",
+      "summary": [
+        "Learn how Copilot Studio helps organizations connect agents, workflows, and apps to streamline business processes across teams and systems.",
+        "Official announcement published on Microsoft Copilot Studio Blog (Newest)."
       ]
     },
     {
@@ -271,6 +352,32 @@
       "summary": [
         "Rapid onboarding to a hybrid workforce:Service Agent in Microsoft 365 can be hired and onboard with your company's knowledge sources, communication guidelines and escalation rules etc.",
         "Manager can choose the semi or full autonomous mode."
+      ]
+    },
+    {
+      "id": "blog_88710857992ef810",
+      "title": "What's new in Copilot Cowork at Ignite 2026",
+      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/what-s-new-in-copilot-cowork-at-ignite-2026/ba-p/4572242",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T22:00:37.000Z",
+      "summary": [
+        "Copilot Cowork is changing how work gets done.",
+        "Sellers turn a quarter of account activity into a business review deck and follow-up plan."
+      ]
+    },
+    {
+      "id": "blog_c94a7b44e28b5e74",
+      "title": "Home: Your starting place for work in the Microsoft Copilot app",
+      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/home-your-starting-place-for-work-in-the-microsoft-copilot-app/ba-p/4573945",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T21:04:54.000Z",
+      "summary": [
+        "Work rarely begins and ends with a single request.",
+        "A quick question turns into a document, a launch plan grows into a weeks-long project, and some tasks need to keep moving after you step away."
       ]
     },
     {
@@ -628,6 +735,97 @@
       "summary": [
         "Incoming Teams calls don't wait for a break in your day.",
         "Intelligent call delegation provides AI-powered calling assistance so you can focus on the conversations that matter most."
+      ]
+    },
+    {
+      "id": "blog_195f1edbb803fca5",
+      "title": "Copilot at Microsoft Ignite: Expanding what’s possible with intelligence built for work",
+      "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/17/copilot-at-microsoft-ignite-expanding-whats-possible-with-intelligence-built-for-work/",
+      "source": "Microsoft Copilot Official Blog",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:05:00.000Z",
+      "summary": [
+        "Explore new Microsoft Copilot experiences and capabilities announced at Microsoft Ignite 2026, including Home, Autopilot, Workspaces, and Code.",
+        "Official Microsoft blog article published on Microsoft Copilot Official Blog."
+      ]
+    },
+    {
+      "id": "blog_7b9245d0fc6b1fb1",
+      "title": "Learning Agent: Build AI and Copilot skills through everyday work",
+      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/learning-agent-build-ai-and-copilot-skills-through-everyday-work/ba-p/4573000",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T18:00:00.000Z",
+      "summary": [
+        "Earlier this year, we introduced Learning Agent in Microsoft 365 Copilot as the enterprise learning front door to help employees build their AI fluency in the flow of work.",
+        "Since then, we have seen customers roll out Learning Agent alongside Copilot to help their employees get a jump start on using AI."
+      ]
+    },
+    {
+      "id": "blog_e7e57cd8f4b4d3fb",
+      "title": "Autopilot: meet your trusted personal teammate",
+      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/autopilot-meet-your-trusted-personal-teammate/ba-p/4572611",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "Copilot Studio",
+      "publishedAt": "2026-11-17T18:00:00.000Z",
+      "summary": [
+        "I call my Autopilot Sebastian.",
+        "I work with Sebastian in Teams and Outlook."
+      ]
+    },
+    {
+      "id": "blog_5c2e8ee05be29a8a",
+      "title": "Copilot that understands your organization: Introducing people and org context in Work IQ",
+      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/copilot-that-understands-your-organization-introducing-people/ba-p/4573356",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-17T17:17:11.000Z",
+      "summary": [
+        "Every organization runs on its people—who they are, how teams are structured, what skills they bring, and how work flows between them.",
+        "Yet when people ask AI about their organization, the answers can fall short when relying on generic knowledge or an incomplete view from limited people data quality and context."
+      ]
+    },
+    {
+      "id": "blog_54339999c75506eb",
+      "title": "Plugins at Microsoft Ignite 2026",
+      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/ba-p/4569951",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-16T21:44:43.000Z",
+      "summary": [
+        "Plugins are becoming a common way across the industry to bring reusable AI capabilities together, and they’re central to how users extend Microsoft Copilot.",
+        "By bringing skills, tools, and agents into a connected offering, plugins help users complete more workflows in the context of the apps and experiences they already use."
+      ]
+    },
+    {
+      "id": "blog_b10060fa90494b5d",
+      "title": "FinanceBench: The loop that continually improves Copilot in Excel for Finance work",
+      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/financebench-the-loop-that-continually-improves-copilot-in-excel/ba-p/4573279",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-16T17:29:58.000Z",
+      "summary": [
+        "Welcome to “Raising the Bar,” a new series exploring how rigorous evaluation helps us continuously improve Microsoft Copilot.",
+        "We’re kicking off with a deep dive into FinanceBench and the loop behind it: learning from real finance work, building representative evaluations, measuring quality reliably, and using the…"
+      ]
+    },
+    {
+      "id": "blog_dcbb348765430aac",
+      "title": "What AI at work really costs",
+      "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/16/what-ai-at-work-really-costs/",
+      "source": "Microsoft Copilot Official Blog",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-16T16:00:00.000Z",
+      "summary": [
+        "Official Microsoft release update.",
+        "Official Microsoft blog article published on Microsoft Copilot Official Blog."
       ]
     }
   ]

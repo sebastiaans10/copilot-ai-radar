@@ -5,15 +5,20 @@
  *
  * Looks back STRICTLY 14 days from the exact moment the script runs (`[now - 14d, now]`):
  *   1. Official Unified Microsoft Roadmap API (`releasecommunications/api/v1/m365`)
- *      Covers Microsoft 365 Copilot, Microsoft Agent 365, Microsoft Copilot Studio,
+ *      Covers M365 Copilot, Microsoft Agent 365, Microsoft Copilot Studio,
  *      Power Automate, Power Apps, Power Pages, Dataverse & Power Platform Governance:
- *        - "New on Roadmap": `created` is strictly within `[now - 14d, now]`
- *        - "Rolling out" / "Launched": `modified` is strictly within `[now - 14d, now]`
- *          AND `status` is `'Rolling out'` or `'Launched'` (old `In development` items
- *          that merely had a target date delayed are strictly excluded!).
- *   2. Official Microsoft Announcement Blogs (RSS)
- *      Includes ONLY newly published official blog posts whose `pubDate` is strictly
- *      within `[now - 14d, now]` (generic Microsoft Learn reference manuals are excluded).
+ *        - "New on Roadmap": `created` strictly within `[now - 14d, now]`
+ *        - "Rolling out" / "Launched": `modified` strictly within `[now - 14d, now]`
+ *          AND `status` is `'Rolling out'` or `'Launched'` with a current/upcoming release month.
+ *   2. Official Microsoft Blog RSS Feeds + Direct HTML Page Card Scanners
+ *      Always scans ALL pre-configured Microsoft & Tech Community blog feeds and pages,
+ *      including:
+ *        - https://www.microsoft.com/en-us/power-platform/blog/it-professionals/
+ *        - https://www.microsoft.com/en-us/copilot/blog/copilot-studio/
+ *        - https://www.microsoft.com/en-us/copilot/blog/copilot-studio/search/?s=&sort-by=newest-oldest
+ *        - https://techcommunity.microsoft.com/category/microsoft-copilot/blog/microsoft-copilot-blog
+ *        - https://www.microsoft.com/en-us/copilot/blog/
+ *      Strictly includes ONLY posts published within `[now - 14d, now]`.
  */
 
 import { createHash } from 'node:crypto';
@@ -38,10 +43,10 @@ export interface StoredRadarItem {
   moreInfoUrl?: string;
   source: string;
   badgeType: UpdateBadgeType;
-  roadmapStatus?: string; // e.g., "In development" | "Rolling out" | "Launched"
-  availability?: string; // e.g., "Preview: Dec CY2026 · GA: Mar CY2027"
+  roadmapStatus?: string;
+  availability?: string;
   category: UpdateCategory;
-  publishedAt: string; // ISO-8601 timestamp (within strict [windowStart, windowEnd])
+  publishedAt: string; // ISO-8601 timestamp (strictly within [windowStart, windowEnd])
   summary: string[]; // 2 concise bullet points
 }
 
@@ -58,8 +63,11 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const OUTPUT_JSON_PATH = resolve(__dirname, '../public/data/radar-data.json');
 
-// STRICT 14-day rolling window from the exact run timestamp (no 30-day fallback!)
+// STRICT 14-day rolling window from exact run timestamp (no 30-day fallback)
 const STRICT_LOOKBACK_DAYS = 14;
+
+const BROWSER_USER_AGENT =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 const AI_AND_COPILOT_KEYWORDS = [
   'Copilot',
@@ -82,6 +90,8 @@ const COPILOT_STUDIO_KEYWORDS = [
   'Custom Engine Agent',
   'Declarative Agent',
   'Agent Flow',
+  'Microsoft Copilot harness',
+  'Customer conversation harness',
 ] as const;
 
 // ============================================================================
@@ -94,8 +104,10 @@ function sha256Short(input: string): string {
 
 function parseUtcDate(raw: string | undefined | null): Date | null {
   if (!raw) return null;
-  const trimmed = raw.trim();
-  // `v1/m365` returns timestamps like "2026-11-26T00:16:54" without trailing Z (UTC)
+  const trimmed = raw
+    .trim()
+    // Handle Tech Community human title format: "November 20, 2026 at 10:40 AM"
+    .replace(/\s+at\s+/i, ' ');
   const normalized = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?$/.test(trimmed)
     ? `${trimmed}Z`
     : trimmed;
@@ -116,6 +128,21 @@ function normalizeUrl(rawUrl: string): string {
   }
 }
 
+/**
+ * Canonical deduplication key so Tech Community `/t5/.../ba-p/4574229` and
+ * `/blog/.../4574229` resolve to the exact same post.
+ */
+function canonicalPostKey(urlStr: string): string {
+  const normalized = normalizeUrl(urlStr).toLowerCase().replace(/\/+$/, '');
+  if (normalized.includes('techcommunity.microsoft.com')) {
+    const tcIdMatch = normalized.match(/\/(\d{6,})$/);
+    if (tcIdMatch) {
+      return `tc_${tcIdMatch[1]}`;
+    }
+  }
+  return normalized;
+}
+
 function stripHtmlAndClean(raw: string): string {
   return raw
     .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, ' ')
@@ -126,7 +153,7 @@ function stripHtmlAndClean(raw: string): string {
     .replace(/&nbsp;/gi, ' ')
     .replace(/&amp;/gi, '&')
     .replace(/&quot;/gi, '"')
-    .replace(/&#39;|&apos;|&#8217;|&#8216;/gi, "'")
+    .replace(/&#39;|&apos;|&#x27;|&#8217;|&#8216;/gi, "'")
     .replace(/&#8220;|&#8221;/gi, '"')
     .replace(/&#8211;|&#8212;|&ndash;|&mdash;/gi, '–')
     .replace(/&hellip;|&#8230;/gi, '…')
@@ -168,15 +195,17 @@ function extractTwoBullets(
     return ['Official Microsoft release update.', fallbackSecondBullet];
   }
 
-  // Check if Roadmap description has an explicit "Customer benefit:" section
   const benefitSplit = cleaned.split(/Customer benefit:\s*/i);
-  if (benefitSplit.length >= 2 && benefitSplit[0]!.trim().length >= 20 && benefitSplit[1]!.trim().length >= 20) {
-    const firstSentence = benefitSplit[0]!.trim().split(/(?<=[.!?])\s+/)[0] ?? benefitSplit[0]!.trim();
-    const benefitSentence = benefitSplit[1]!.trim().split(/(?<=[.!?])\s+/)[0] ?? benefitSplit[1]!.trim();
-    return [
-      clampSentence(firstSentence),
-      clampSentence(`Impact: ${benefitSentence}`),
-    ];
+  if (
+    benefitSplit.length >= 2 &&
+    benefitSplit[0]!.trim().length >= 20 &&
+    benefitSplit[1]!.trim().length >= 20
+  ) {
+    const firstSentence =
+      benefitSplit[0]!.trim().split(/(?<=[.!?])\s+/)[0] ?? benefitSplit[0]!.trim();
+    const benefitSentence =
+      benefitSplit[1]!.trim().split(/(?<=[.!?])\s+/)[0] ?? benefitSplit[1]!.trim();
+    return [clampSentence(firstSentence), clampSentence(`Impact: ${benefitSentence}`)];
   }
 
   const sentences = cleaned
@@ -212,7 +241,7 @@ interface RoadmapApiItem {
   publicPreviewDate?: string | null;
   created?: string;
   modified?: string;
-  status?: string; // "In development" | "Rolling out" | "Launched"
+  status?: string;
   tagsContainer?: {
     products?: RoadmapApiTag[];
     releasePhase?: RoadmapApiTag[];
@@ -243,17 +272,7 @@ function classifyRoadmapCategory(
     return 'Copilot Studio';
   }
 
-  const isPowerPlatformProduct = productTags.some((p) => POWER_PLATFORM_PRODUCTS.has(p));
-  if (isPowerPlatformProduct) {
-    // Include Power Platform roadmap items if they relate to AI/Copilot/Agents/Governance,
-    // OR all Power Platform governance/AI updates on the unified roadmap
-    if (
-      matchesKeywords(combinedText, AI_AND_COPILOT_KEYWORDS) ||
-      productTags.includes('Microsoft Power Platform governance and administration')
-    ) {
-      return 'Power Platform AI';
-    }
-    // Also include major new Power Apps / Power Automate roadmap additions if they mention modern AI/Copilot/Data workflows
+  if (productTags.some((p) => POWER_PLATFORM_PRODUCTS.has(p))) {
     return 'Power Platform AI';
   }
 
@@ -261,7 +280,6 @@ function classifyRoadmapCategory(
     return 'M365 Copilot';
   }
 
-  // Catch Dynamics / M365 cross-product Copilot agents (e.g. Copilot Cowork / Sales Research Agent)
   if (/\bmicrosoft 365 copilot\b|\bcopilot cowork\b|\bwork iq\b/i.test(combinedText)) {
     return 'M365 Copilot';
   }
@@ -274,7 +292,6 @@ function isCurrentOrUpcomingReleaseMonth(
   referenceDate: Date
 ): boolean {
   if (!availabilityStr) return true;
-  // Format from Microsoft Roadmap API: "November CY2026", "March CY2027"
   const match = availabilityStr.match(
     /\b(January|February|March|April|May|June|July|August|September|October|November|December)\s+CY(\d{4})\b/i
   );
@@ -297,13 +314,15 @@ function isCurrentOrUpcomingReleaseMonth(
   const year = Number(match[2]);
   if (monthIndex < 0 || Number.isNaN(year)) return true;
 
-  // End of that release month must be within ~45 days of referenceDate or in the future
   const endOfReleaseMonth = new Date(Date.UTC(year, monthIndex + 1, 0, 23, 59, 59));
   const fortyFiveDaysAgo = new Date(referenceDate.getTime() - 45 * 24 * 60 * 60 * 1000);
   return endOfReleaseMonth >= fortyFiveDaysAgo;
 }
 
-function formatAvailability(previewDate?: string | null, gaDate?: string | null): string | undefined {
+function formatAvailability(
+  previewDate?: string | null,
+  gaDate?: string | null
+): string | undefined {
   const parts: string[] = [];
   if (previewDate?.trim()) parts.push(`Preview: ${previewDate.trim()}`);
   if (gaDate?.trim()) parts.push(`GA: ${gaDate.trim()}`);
@@ -320,8 +339,7 @@ async function fetchUnifiedRoadmapUpdates(
   const response = await fetch(endpoint, {
     headers: {
       Accept: 'application/json',
-      'User-Agent':
-        'Mozilla/5.0 (compatible; CopilotPowerPlatformAIRadar/2.1)',
+      'User-Agent': BROWSER_USER_AGENT,
     },
   });
 
@@ -367,14 +385,18 @@ async function fetchUnifiedRoadmapUpdates(
       );
 
     if (!isNewlyAddedInWindow && !isNewlyRollingOutOrLaunchedInWindow) {
-      // Strictly skip anything outside the 14-day window AND skip old "In development" date-shifts!
       continue;
     }
 
     const effectiveDate = isNewlyAddedInWindow ? createdDate! : modifiedDate!;
     let badgeType: UpdateBadgeType;
     if (isNewlyAddedInWindow) {
-      badgeType = status === 'Launched' ? 'Launched' : status === 'Rolling out' ? 'Rolling out' : 'New on Roadmap';
+      badgeType =
+        status === 'Launched'
+          ? 'Launched'
+          : status === 'Rolling out'
+            ? 'Rolling out'
+            : 'New on Roadmap';
       newCount++;
     } else {
       badgeType = status === 'Launched' ? 'Launched' : 'Rolling out';
@@ -415,26 +437,54 @@ async function fetchUnifiedRoadmapUpdates(
 }
 
 // ============================================================================
-// SOURCE 2: OFFICIAL MICROSOFT PRODUCT ANNOUNCEMENT BLOGS (STRICT 14 DAYS)
+// SOURCE 2A: OFFICIAL MICROSOFT BLOG RSS FEEDS (STRICT 14 DAYS)
 // ============================================================================
 
-interface BlogFeedConfig {
+interface BlogRssConfig {
   name: string;
   url: string;
   defaultCategory: UpdateCategory;
-  keywordsFilter: readonly string[];
+  /** Omit to include ALL recent posts from dedicated Copilot / Copilot Studio feeds */
+  keywordsFilter?: readonly string[];
 }
 
-const OFFICIAL_ANNOUNCEMENT_BLOGS: BlogFeedConfig[] = [
+const OFFICIAL_BLOG_RSS_FEEDS: BlogRssConfig[] = [
+  // Dedicated Copilot & Copilot Studio RSS feeds (all posts relevant — no keyword filter needed!)
+  {
+    name: 'Microsoft Copilot Blog (Tech Community)',
+    url: 'https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=microsoft-copilot-blog',
+    defaultCategory: 'M365 Copilot',
+  },
+  {
+    name: 'Microsoft Copilot Studio Blog (Tech Community)',
+    url: 'https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/board?board.id=copilot-studio-blog',
+    defaultCategory: 'Copilot Studio',
+  },
+  {
+    name: 'Microsoft Copilot Official Blog',
+    url: 'https://www.microsoft.com/en-us/copilot/blog/feed/',
+    defaultCategory: 'M365 Copilot',
+  },
+  {
+    name: 'Microsoft Copilot Studio Blog',
+    url: 'https://www.microsoft.com/en-us/copilot/blog/copilot-studio/feed/',
+    defaultCategory: 'Copilot Studio',
+  },
+  {
+    name: 'Microsoft Copilot Studio Blog (Newest)',
+    url: 'https://www.microsoft.com/en-us/copilot/blog/copilot-studio/search/feed/rss2/?sort-by=newest-oldest',
+    defaultCategory: 'Copilot Studio',
+  },
+  {
+    name: 'Microsoft 365 Copilot Blog (Tech Community)',
+    url: 'https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=Microsoft365Copilot&interaction.style=blog',
+    defaultCategory: 'M365 Copilot',
+  },
+
+  // Broader Microsoft product blogs (filtered for AI / Copilot / Agents / Governance)
   {
     name: 'Microsoft 365 Official Blog',
     url: 'https://www.microsoft.com/en-us/microsoft-365/blog/feed/',
-    defaultCategory: 'M365 Copilot',
-    keywordsFilter: AI_AND_COPILOT_KEYWORDS,
-  },
-  {
-    name: 'Microsoft 365 Copilot Blog',
-    url: 'https://techcommunity.microsoft.com/t5/s/gxcuf89792/rss/Category?category.id=Microsoft365Copilot&interaction.style=blog',
     defaultCategory: 'M365 Copilot',
     keywordsFilter: AI_AND_COPILOT_KEYWORDS,
   },
@@ -464,22 +514,21 @@ const OFFICIAL_ANNOUNCEMENT_BLOGS: BlogFeedConfig[] = [
   },
 ];
 
-async function fetchStrictRecentBlogPosts(
+async function fetchStrictRecentBlogRss(
   windowStart: Date,
   windowEnd: Date
 ): Promise<StoredRadarItem[]> {
   const parser = new Parser({
     timeout: 15000,
     headers: {
-      'User-Agent':
-        'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+      'User-Agent': BROWSER_USER_AGENT,
       Accept: 'application/rss+xml, application/atom+xml, application/xml, text/xml, */*',
     },
   });
 
   const collected: StoredRadarItem[] = [];
 
-  for (const blog of OFFICIAL_ANNOUNCEMENT_BLOGS) {
+  for (const blog of OFFICIAL_BLOG_RSS_FEEDS) {
     try {
       console.log(`📡 Fetching Blog RSS: ${blog.name}`);
       const feed = await parser.parseURL(blog.url);
@@ -489,8 +538,6 @@ async function fetchStrictRecentBlogPosts(
         const rawUrl = item.link?.trim();
         const rawTitle = item.title?.trim();
         if (!rawUrl || !rawTitle) continue;
-
-        // Exclude Tech Community user forum discussions (/m-p/, /td-p/)
         if (rawUrl.includes('/m-p/') || rawUrl.includes('/td-p/')) continue;
 
         const pubDate = parseUtcDate(item.isoDate ?? item.pubDate);
@@ -504,16 +551,20 @@ async function fetchStrictRecentBlogPosts(
         ].join(' ');
 
         const combined = `${cleanTitle} ${stripHtmlAndClean(rawBody)}`;
-        if (!matchesKeywords(combined, blog.keywordsFilter)) continue;
+        if (blog.keywordsFilter && !matchesKeywords(combined, blog.keywordsFilter)) {
+          continue;
+        }
 
-        const category: UpdateCategory = matchesKeywords(combined, COPILOT_STUDIO_KEYWORDS)
-          ? 'Copilot Studio'
-          : blog.defaultCategory;
+        const category: UpdateCategory =
+          blog.defaultCategory === 'Copilot Studio' ||
+          matchesKeywords(combined, COPILOT_STUDIO_KEYWORDS)
+            ? 'Copilot Studio'
+            : blog.defaultCategory;
 
         const cleanUrl = normalizeUrl(rawUrl);
 
         collected.push({
-          id: `blog_${sha256Short(cleanUrl)}`,
+          id: `blog_${sha256Short(canonicalPostKey(cleanUrl))}`,
           title: cleanTitle,
           url: cleanUrl,
           source: blog.name,
@@ -528,10 +579,200 @@ async function fetchStrictRecentBlogPosts(
         matched++;
       }
 
-      console.log(`   ↳ Matched ${matched} blog post(s) strictly within 14-day window`);
+      console.log(`   ↳ Matched ${matched} RSS post(s) strictly within 14-day window`);
     } catch (error) {
       console.warn(
-        `⚠️  Skipped "${blog.name}":`,
+        `⚠️  Skipped RSS "${blog.name}":`,
+        error instanceof Error ? error.message : error
+      );
+    }
+  }
+
+  return collected;
+}
+
+// ============================================================================
+// SOURCE 2B: DIRECT HTML PAGE CARD SCANNERS FOR USER-SPECIFIED BLOG URLS
+// ============================================================================
+
+interface DirectBlogPageConfig {
+  name: string;
+  url: string;
+  defaultCategory: UpdateCategory;
+  parserType: 'microsoft-card-block' | 'techcommunity-aurora';
+}
+
+/**
+ * Explicitly scans all 5 user-requested blog hub URLs directly via HTML card parsing
+ * so even featured, cross-posted, or category-filtered articles not yet mirrored in
+ * standard `/feed/` endpoints are guaranteed to be captured within the 14-day window.
+ */
+const DIRECT_BLOG_PAGES: DirectBlogPageConfig[] = [
+  {
+    name: 'Power Platform IT Professionals Blog',
+    url: 'https://www.microsoft.com/en-us/power-platform/blog/it-professionals/',
+    defaultCategory: 'Power Platform AI',
+    parserType: 'microsoft-card-block',
+  },
+  {
+    name: 'Microsoft Copilot Studio Blog',
+    url: 'https://www.microsoft.com/en-us/copilot/blog/copilot-studio/',
+    defaultCategory: 'Copilot Studio',
+    parserType: 'microsoft-card-block',
+  },
+  {
+    name: 'Microsoft Copilot Studio Blog (Newest)',
+    url: 'https://www.microsoft.com/en-us/copilot/blog/copilot-studio/search/?s=&sort-by=newest-oldest',
+    defaultCategory: 'Copilot Studio',
+    parserType: 'microsoft-card-block',
+  },
+  {
+    name: 'Microsoft Copilot Blog (Tech Community)',
+    url: 'https://techcommunity.microsoft.com/category/microsoft-copilot/blog/microsoft-copilot-blog',
+    defaultCategory: 'M365 Copilot',
+    parserType: 'techcommunity-aurora',
+  },
+  {
+    name: 'Microsoft Copilot Official Blog',
+    url: 'https://www.microsoft.com/en-us/copilot/blog/',
+    defaultCategory: 'M365 Copilot',
+    parserType: 'microsoft-card-block',
+  },
+];
+
+function parseMicrosoftBlogInABoxCards(
+  html: string,
+  page: DirectBlogPageConfig,
+  windowStart: Date,
+  windowEnd: Date
+): StoredRadarItem[] {
+  const results: StoredRadarItem[] = [];
+  const blocks = html.split(/<div\s+class=["'][^"']*card-block__content[^"']*["'][^>]*>/i).slice(1);
+
+  for (const rawBlock of blocks) {
+    const block = rawBlock.slice(0, 3500);
+    const datetimeRaw = block.match(/<time[^>]+datetime=["']([^"']+)["']/i)?.[1];
+    const pubDate = parseUtcDate(datetimeRaw);
+    if (!pubDate || pubDate < windowStart || pubDate > windowEnd) continue;
+
+    const titleAnchor = block.match(
+      /<h[234][^>]*class=["'][^"']*card-block__title[^"']*["'][^>]*>[\s\S]*?<a[^>]+href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/i
+    );
+    if (!titleAnchor) continue;
+
+    const cleanUrl = normalizeUrl(titleAnchor[1]!);
+    const cleanTitle = stripHtmlAndClean(titleAnchor[2]!);
+    if (!cleanUrl || !cleanTitle) continue;
+
+    const excerptRaw =
+      block.match(/<div[^>]*class=["'][^"']*card-block__excerpt[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] ??
+      '';
+
+    const combined = `${cleanTitle} ${stripHtmlAndClean(excerptRaw)}`;
+    const category: UpdateCategory =
+      page.defaultCategory === 'Copilot Studio' ||
+      matchesKeywords(combined, COPILOT_STUDIO_KEYWORDS)
+        ? 'Copilot Studio'
+        : page.defaultCategory;
+
+    results.push({
+      id: `blog_${sha256Short(canonicalPostKey(cleanUrl))}`,
+      title: cleanTitle,
+      url: cleanUrl,
+      source: page.name,
+      badgeType: 'Official Blog',
+      category,
+      publishedAt: pubDate.toISOString(),
+      summary: extractTwoBullets(
+        excerptRaw,
+        `Official Microsoft blog article published on ${page.name}.`
+      ),
+    });
+  }
+
+  return results;
+}
+
+function parseTechCommunityAuroraCards(
+  html: string,
+  page: DirectBlogPageConfig,
+  windowStart: Date,
+  windowEnd: Date
+): StoredRadarItem[] {
+  const results: StoredRadarItem[] = [];
+  // Matches `<a ... data-testid="MessageLink" ... aria-label="<title>" href="/blog/...">...<span title="November 20, 2026 at 10:40 AM">`
+  const cardRegex =
+    /<a[^>]*data-testid=["']MessageLink["'][^>]*aria-label=["']([^"']+)["'][^>]*href=["']([^"']+)["'][^>]*>[\s\S]{0,400}?<span[^>]*title=["']([^"']+)["']/gi;
+
+  for (const match of html.matchAll(cardRegex)) {
+    const rawTitle = match[1];
+    const rawHref = match[2];
+    const rawDateTitle = match[3];
+    if (!rawTitle || !rawHref || !rawDateTitle) continue;
+
+    const pubDate = parseUtcDate(rawDateTitle);
+    if (!pubDate || pubDate < windowStart || pubDate > windowEnd) continue;
+
+    const fullUrl = rawHref.startsWith('http')
+      ? rawHref
+      : `https://techcommunity.microsoft.com${rawHref}`;
+    const cleanUrl = normalizeUrl(fullUrl);
+    const cleanTitle = stripHtmlAndClean(rawTitle);
+
+    const category: UpdateCategory = matchesKeywords(cleanTitle, COPILOT_STUDIO_KEYWORDS)
+      ? 'Copilot Studio'
+      : page.defaultCategory;
+
+    results.push({
+      id: `blog_${sha256Short(canonicalPostKey(cleanUrl))}`,
+      title: cleanTitle,
+      url: cleanUrl,
+      source: page.name,
+      badgeType: 'Official Blog',
+      category,
+      publishedAt: pubDate.toISOString(),
+      summary: [
+        clampSentence(`Published on ${page.name}: "${cleanTitle}"`),
+        'Open the official Microsoft Tech Community article for full release notes, demos, and rollout details.',
+      ],
+    });
+  }
+
+  return results;
+}
+
+async function fetchDirectBlogPages(
+  windowStart: Date,
+  windowEnd: Date
+): Promise<StoredRadarItem[]> {
+  const collected: StoredRadarItem[] = [];
+
+  for (const page of DIRECT_BLOG_PAGES) {
+    try {
+      console.log(`🌐 Scanning Blog Page: ${page.name} (${page.url})`);
+      const response = await fetch(page.url, {
+        headers: {
+          'User-Agent': BROWSER_USER_AGENT,
+          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        },
+        redirect: 'follow',
+      });
+
+      if (!response.ok) {
+        throw new Error(`HTTP ${response.status}`);
+      }
+
+      const html = await response.text();
+      const matched =
+        page.parserType === 'microsoft-card-block'
+          ? parseMicrosoftBlogInABoxCards(html, page, windowStart, windowEnd)
+          : parseTechCommunityAuroraCards(html, page, windowStart, windowEnd);
+
+      console.log(`   ↳ Matched ${matched.length} page card(s) strictly within 14-day window`);
+      collected.push(...matched);
+    } catch (error) {
+      console.warn(
+        `⚠️  Skipped Blog Page "${page.name}":`,
         error instanceof Error ? error.message : error
       );
     }
@@ -555,27 +796,33 @@ async function main(): Promise<void> {
   console.log(`📅 Exact 14-day window: ${windowStart.toISOString()} -> ${windowEnd.toISOString()}`);
   console.log('======================================================================');
 
-  const [roadmapItems, blogItems] = await Promise.all([
+  const [roadmapItems, rssBlogItems, pageBlogItems] = await Promise.all([
     fetchUnifiedRoadmapUpdates(windowStart, windowEnd),
-    fetchStrictRecentBlogPosts(windowStart, windowEnd),
+    fetchStrictRecentBlogRss(windowStart, windowEnd),
+    fetchDirectBlogPages(windowStart, windowEnd),
   ]);
 
-  const combined = [...roadmapItems, ...blogItems].sort(
-    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
-  );
-
-  // Deduplicate by ID and normalized title
-  const seenIds = new Set<string>();
+  // Put RSS blog items before HTML page card items so richer RSS body excerpts win during deduplication,
+  // then sort the final deduplicated array newest-first!
+  const seenKeys = new Set<string>();
   const seenTitles = new Set<string>();
   const uniqueUpdates: StoredRadarItem[] = [];
 
-  for (const item of combined) {
+  for (const item of [...roadmapItems, ...rssBlogItems, ...pageBlogItems]) {
+    const urlKey = canonicalPostKey(item.url);
     const titleKey = item.title.toLowerCase();
-    if (seenIds.has(item.id) || seenTitles.has(titleKey)) continue;
-    seenIds.add(item.id);
+    if (seenKeys.has(item.id) || seenKeys.has(urlKey) || seenTitles.has(titleKey)) {
+      continue;
+    }
+    seenKeys.add(item.id);
+    seenKeys.add(urlKey);
     seenTitles.add(titleKey);
     uniqueUpdates.push(item);
   }
+
+  uniqueUpdates.sort(
+    (a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
 
   const payload: RadarDataPayload = {
     lastRefreshedAt: windowEnd.toISOString(),
