@@ -38,7 +38,7 @@ const CATEGORY_THEME: Record<
     hoverBorder: 'hover:border-emerald-500/40 dark:hover:border-emerald-500/40',
     Icon: Bot,
   },
-  'Power Platform AI': {
+  'Power Platform': {
     badge: 'border-sky-500/30 bg-sky-500/10 text-sky-700 dark:text-sky-300',
     bulletDot: 'bg-sky-500 dark:bg-sky-400',
     hoverBorder: 'hover:border-sky-500/40 dark:hover:border-sky-500/40',

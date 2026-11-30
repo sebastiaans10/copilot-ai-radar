@@ -1,9 +1,9 @@
 {
-  "lastRefreshedAt": "2026-11-30T07:18:07.172Z",
-  "windowStartAt": "2026-11-16T07:18:07.172Z",
-  "windowEndAt": "2026-11-30T07:18:07.172Z",
+  "lastRefreshedAt": "2026-11-30T07:29:03.572Z",
+  "windowStartAt": "2026-11-16T07:29:03.572Z",
+  "windowEndAt": "2026-11-30T07:29:03.572Z",
   "lookbackDays": 14,
-  "itemsSynced": 54,
+  "itemsSynced": 51,
   "updates": [
     {
       "id": "roadmap_581895",
@@ -14,7 +14,7 @@
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: December CY2026 · GA: March CY2027",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-26T00:16:54.000Z",
       "summary": [
         "Admins and makers can create and manage filters for Filter-based Security through a simplified management experience.",
@@ -31,7 +31,7 @@
       "badgeType": "Launched",
       "roadmapStatus": "Launched",
       "availability": "Preview: September CY2026 · GA: November CY2026",
-      "category": "Copilot Studio",
+      "category": "Power Platform",
       "publishedAt": "2026-11-26T00:16:54.000Z",
       "summary": [
         "Power Apps model-driven apps are now available as Business Apps in Work IQ.",
@@ -60,7 +60,7 @@
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "GA: January CY2027",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-25T00:10:31.000Z",
       "summary": [
         "Administrators can now manage system administrator users and security roles for both finance and operations apps and Dataverse from a single, unified experience in Power Platform admin center.",
@@ -72,7 +72,7 @@
       "roadmapId": "580889",
       "title": "Microsoft Copilot (Microsoft 365): The more you use Copilot in Office the better it gets",
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580889",
-      "source": "Microsoft Roadmap · Excel",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: November CY2026 · GA: November CY2026",
@@ -105,7 +105,7 @@
       "roadmapId": "570867",
       "title": "Work IQ: Listen",
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=570867",
-      "source": "Microsoft Roadmap · Work IQ",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: November CY2026 · GA: January CY2027",
@@ -121,7 +121,7 @@
       "roadmapId": "560700",
       "title": "Microsoft Teams: AI-powered notes for in-person meetings with Facilitator in Teams Rooms on Android",
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=560700",
-      "source": "Microsoft Roadmap · Microsoft Teams",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
       "badgeType": "Rolling out",
       "roadmapStatus": "Rolling out",
       "availability": "GA: November CY2026",
@@ -151,7 +151,7 @@
       "url": "https://www.microsoft.com/en-us/power-platform/blog/power-pages/discover-and-review-power-pages-sites-with-power-platform-inventory-public-preview/",
       "source": "Microsoft Power Platform Blog",
       "badgeType": "Official Blog",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-20T07:08:22.000Z",
       "summary": [
         "Support for Power Pages sites in Power Platform inventory is now in public preview.",
@@ -223,22 +223,6 @@
       ]
     },
     {
-      "id": "roadmap_575277",
-      "roadmapId": "575277",
-      "title": "Microsoft Contact Center Intelligence: D365 Contact Center Admin Center users can create CCI agents",
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=575277",
-      "source": "Microsoft Roadmap · Microsoft Contact Center Intelligence",
-      "badgeType": "New on Roadmap",
-      "roadmapStatus": "In development",
-      "availability": "Preview: October CY2026 · GA: November CY2026",
-      "category": "Copilot Studio",
-      "publishedAt": "2026-11-19T00:35:27.000Z",
-      "summary": [
-        "Use the customer conversation harness agent builder to create, test, and refine AI-powered customer service agents.",
-        "Accelerate agent development with built-in tools for conversation design, orchestration, evaluation, and deployment across customer engagement channels."
-      ]
-    },
-    {
       "id": "roadmap_579968",
       "roadmapId": "579968",
       "title": "Microsoft Copilot Studio: PPAC Reporting API",
@@ -260,7 +244,7 @@
       "url": "https://www.microsoft.com/en-us/dynamics-365/blog/it-professional/2026/11/18/business-applications-work-iq-generally-available/",
       "source": "Microsoft Dynamics 365 & Power Platform Blog",
       "badgeType": "Official Blog",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-18T18:00:20.000Z",
       "summary": [
         "Business Applications in Work IQ is now generally available, grounding Microsoft Copilot and agents in Dynamics 365 and Power Platform business data, processes, and permissions.",
@@ -381,27 +365,11 @@
       ]
     },
     {
-      "id": "roadmap_580440",
-      "roadmapId": "580440",
-      "title": "Dynamics 365 Sales: Plan accounts from Microsoft 365 Copilot Cowork with Sales Research Agent",
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=580440",
-      "source": "Microsoft Roadmap · Dynamics 365 Sales",
-      "badgeType": "New on Roadmap",
-      "roadmapStatus": "In development",
-      "availability": "Preview: December CY2026 · GA: March CY2027",
-      "category": "M365 Copilot",
-      "publishedAt": "2026-11-17T20:22:13.000Z",
-      "summary": [
-        "Sellers can draft, review, and work their Dynamics 365 Sales account plans from Cowork.",
-        "Sales Research Agent brings the same account-planning experience - objectives, targets, actions, and gaps grounded in CRM data - into the place sellers already work, and changes are saved to…"
-      ]
-    },
-    {
       "id": "roadmap_570869",
       "roadmapId": "570869",
       "title": "Work IQ: Dynamic skills",
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=570869",
-      "source": "Microsoft Roadmap · Work IQ",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: October CY2026 · GA: November CY2026",
@@ -417,7 +385,7 @@
       "roadmapId": "570671",
       "title": "Work IQ: Granular MCP policies",
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=570671",
-      "source": "Microsoft Roadmap · Work IQ",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: November CY2026 · GA: January CY2027",
@@ -438,7 +406,7 @@
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: November CY2026 · GA: February CY2027",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-17T19:37:19.000Z",
       "summary": [
         "During public preview in early-release environments, the updated SharePoint/Microsoft Lists app-from-data experience gives makers responsive record browsing with grid and list views, plus…",
@@ -455,7 +423,7 @@
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: November CY2026 · GA: February CY2027",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-17T19:05:12.000Z",
       "summary": [
         "The public preview of SharePoint Customize Forms introduces a responsive, multi-column starting layout for new forms in eligible commercial SharePoint tenants.",
@@ -472,7 +440,7 @@
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "GA: January CY2027",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-17T19:05:12.000Z",
       "summary": [
         "The following controls for canvas apps are reaching general availability:.",
@@ -489,7 +457,7 @@
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "GA: December CY2026",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-17T19:05:12.000Z",
       "summary": [
         "Makers can configure the modern Data Grid in canvas apps to load more records automatically as users scroll or display numbered pages with a configurable page size.",
@@ -521,7 +489,7 @@
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: November CY2026 · GA: January CY2027",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
         "Information workers can now use model-app-builder skill in Copilot Cowork to create and refine model-driven apps from natural-language requirements.",
@@ -553,7 +521,7 @@
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: January CY2027 · GA: March CY2027",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
         "Power Automate will introduce desktop flow libraries, enabling makers to create and publish libraries with reusable automation building blocks (subflows) that can be used across multiple…",
@@ -569,7 +537,7 @@
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "GA: March CY2027",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
         "This functionality allows you to bring your own connections in shared desktop flows that include connector operations and need to run in attended or unattended mode, eliminating the need for…",
@@ -585,7 +553,7 @@
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: April CY2026 · GA: March CY2027",
-      "category": "Power Platform AI",
+      "category": "Power Platform",
       "publishedAt": "2026-11-17T18:36:41.000Z",
       "summary": [
         "Self-healing is an agentic feature that improves the resilience of desktop flows by recovering from UI or web automation failures.",
@@ -630,7 +598,7 @@
       "roadmapId": "577548",
       "title": "Microsoft Copilot (Microsoft 365): Agent 365 Business Analytics experience",
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=577548",
-      "source": "Microsoft Roadmap · Microsoft Viva",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: November CY2026 · GA: December CY2026",
@@ -639,22 +607,6 @@
       "summary": [
         "Agent 365 Business Analytics brings AI spend, usage, and value together in one place, helping leaders understand where AI investment is going, what value it’s delivering, and where to invest…",
         "Explore cost across services, models, agents, and users, understand the business use cases AI supports and the value it creates, and forecast future spend to make more informed investment…"
-      ]
-    },
-    {
-      "id": "roadmap_572674",
-      "roadmapId": "572674",
-      "title": "Microsoft Teams: Work IQ Real Time Transcription for Meetings and Calls",
-      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=572674",
-      "source": "Microsoft Roadmap · Microsoft Teams",
-      "badgeType": "New on Roadmap",
-      "roadmapStatus": "In development",
-      "availability": "Preview: December CY2026 · GA: January CY2027",
-      "category": "M365 Copilot",
-      "publishedAt": "2026-11-17T18:36:41.000Z",
-      "summary": [
-        "Work IQ enables authorized applications and AI agents to access transcript content from supported Microsoft Teams meetings and calls as conversations unfold.",
-        "Through Model Context Protocol (MCP), developers can combine live conversation context with business data to build experiences such as contextual recommendations, customer-support assistance,…"
       ]
     },
     {
@@ -678,7 +630,7 @@
       "roadmapId": "571885",
       "title": "Word: legal plugin",
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=571885",
-      "source": "Microsoft Roadmap · Word",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
       "badgeType": "New on Roadmap",
       "roadmapStatus": "In development",
       "availability": "Preview: April CY2026 · GA: December CY2026",
@@ -710,7 +662,7 @@
       "roadmapId": "567007",
       "title": "Outlook: New Copilot entry point in Classic Outlook",
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=567007",
-      "source": "Microsoft Roadmap · Outlook",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
       "badgeType": "Rolling out",
       "roadmapStatus": "Rolling out",
       "availability": "GA: November CY2026",
@@ -726,7 +678,7 @@
       "roadmapId": "565216",
       "title": "Microsoft Teams: Intelligent call delegation",
       "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=565216",
-      "source": "Microsoft Roadmap · Microsoft Teams",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
       "badgeType": "Rolling out",
       "roadmapStatus": "Rolling out",
       "availability": "GA: November CY2026",

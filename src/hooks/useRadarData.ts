@@ -38,7 +38,7 @@ interface UseRadarDataResult {
 const VALID_CATEGORIES = new Set<UpdateCategory>([
   'M365 Copilot',
   'Copilot Studio',
-  'Power Platform AI',
+  'Power Platform',
 ]);
 
 function parseValidDate(raw?: string): Date | null {

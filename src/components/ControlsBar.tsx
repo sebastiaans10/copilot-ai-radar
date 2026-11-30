@@ -33,7 +33,7 @@ const CATEGORY_ICONS: Record<FilterCategory, React.ComponentType<{ className?: s
   All: Layers,
   'M365 Copilot': Sparkles,
   'Copilot Studio': Bot,
-  'Power Platform AI': Cpu,
+  'Power Platform': Cpu,
 };
 
 const ACTIVE_PILL_STYLES: Record<FilterCategory, string> = {
@@ -42,7 +42,7 @@ const ACTIVE_PILL_STYLES: Record<FilterCategory, string> = {
     'bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-200 dark:border-indigo-500/50',
   'Copilot Studio':
     'bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-500/50',
-  'Power Platform AI':
+  'Power Platform':
     'bg-sky-600 text-white border-sky-600 dark:bg-sky-500/20 dark:text-sky-200 dark:border-sky-500/50',
 };
 

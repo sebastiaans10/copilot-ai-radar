@@ -61,7 +61,7 @@ export function App() {
       All: base.length,
       'M365 Copilot': 0,
       'Copilot Studio': 0,
-      'Power Platform AI': 0,
+      'Power Platform': 0,
     };
 
     for (const item of base) {

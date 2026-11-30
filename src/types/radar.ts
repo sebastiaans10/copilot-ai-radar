@@ -1,4 +1,4 @@
-export type UpdateCategory = 'M365 Copilot' | 'Copilot Studio' | 'Power Platform AI';
+export type UpdateCategory = 'M365 Copilot' | 'Copilot Studio' | 'Power Platform';
 
 export type UpdateBadgeType =
   | 'New on Roadmap'
@@ -13,7 +13,7 @@ export const FILTER_CATEGORIES: readonly FilterCategory[] = [
   'All',
   'M365 Copilot',
   'Copilot Studio',
-  'Power Platform AI',
+  'Power Platform',
 ] as const;
 
 export const FILTER_BADGE_TYPES: readonly FilterBadgeType[] = [

@@ -27,7 +27,7 @@ import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Parser from 'rss-parser';
 
-export type UpdateCategory = 'M365 Copilot' | 'Copilot Studio' | 'Power Platform AI';
+export type UpdateCategory = 'M365 Copilot' | 'Copilot Studio' | 'Power Platform';
 
 export type UpdateBadgeType =
   | 'New on Roadmap'
@@ -248,43 +248,55 @@ interface RoadmapApiItem {
   };
 }
 
-const M365_COPILOT_PRODUCTS = new Set([
-  'Microsoft Copilot (Microsoft 365)',
-  'Microsoft Agent 365',
-]);
-
-const POWER_PLATFORM_PRODUCTS = new Set([
+/**
+ * Exact 6 Official Microsoft Roadmap Product Filters:
+ * https://www.microsoft.com/en-us/microsoft-365/roadmap?filters=%5B%22Microsoft+Copilot+%28Microsoft+365%29%22%2C%22Microsoft+Copilot+Studio%22%2C%22Microsoft+Power+Platform+governance+and+administration%22%2C%22Power+Apps%22%2C%22Power+Automate%22%2C%22Power+Pages%22%5D
+ */
+const SELECTED_ROADMAP_PRODUCTS = [
+  'Microsoft Copilot Studio',
+  'Microsoft Power Platform governance and administration',
   'Power Apps',
   'Power Automate',
   'Power Pages',
-  'Microsoft Dataverse',
+  'Microsoft Copilot (Microsoft 365)',
+] as const;
+
+const SELECTED_ROADMAP_PRODUCT_SET = new Set<string>(SELECTED_ROADMAP_PRODUCTS);
+
+const POWER_PLATFORM_ROADMAP_PRODUCTS = new Set<string>([
   'Microsoft Power Platform governance and administration',
+  'Power Apps',
+  'Power Automate',
+  'Power Pages',
 ]);
 
-function classifyRoadmapCategory(
-  productTags: string[],
-  combinedText: string
-): UpdateCategory | null {
-  if (
-    productTags.includes('Microsoft Copilot Studio') ||
-    matchesKeywords(combinedText, COPILOT_STUDIO_KEYWORDS)
-  ) {
-    return 'Copilot Studio';
+function classifyRoadmapItem(
+  productTags: string[]
+): { category: UpdateCategory; matchedProduct: string } | null {
+  const matchedProducts = SELECTED_ROADMAP_PRODUCTS.filter((p) => productTags.includes(p));
+  if (matchedProducts.length === 0) {
+    return null;
   }
 
-  if (productTags.some((p) => POWER_PLATFORM_PRODUCTS.has(p))) {
-    return 'Power Platform AI';
+  if (matchedProducts.includes('Microsoft Copilot Studio')) {
+    return {
+      category: 'Copilot Studio',
+      matchedProduct: 'Microsoft Copilot Studio',
+    };
   }
 
-  if (productTags.some((p) => M365_COPILOT_PRODUCTS.has(p))) {
-    return 'M365 Copilot';
+  const ppMatch = matchedProducts.find((p) => POWER_PLATFORM_ROADMAP_PRODUCTS.has(p));
+  if (ppMatch) {
+    return {
+      category: 'Power Platform',
+      matchedProduct: ppMatch,
+    };
   }
 
-  if (/\bmicrosoft 365 copilot\b|\bcopilot cowork\b|\bwork iq\b/i.test(combinedText)) {
-    return 'M365 Copilot';
-  }
-
-  return null;
+  return {
+    category: 'M365 Copilot',
+    matchedProduct: 'Microsoft Copilot (Microsoft 365)',
+  };
 }
 
 function isCurrentOrUpcomingReleaseMonth(
@@ -360,11 +372,11 @@ async function fetchUnifiedRoadmapUpdates(
 
     const productTags = (item.tagsContainer?.products ?? [])
       .map((p) => p.tagName?.trim() ?? '')
-      .filter(Boolean);
+      .filter((p) => SELECTED_ROADMAP_PRODUCT_SET.has(p));
 
-    const combinedText = `${rawTitle} ${stripHtmlAndClean(rawDesc)}`;
-    const category = classifyRoadmapCategory(productTags, combinedText);
-    if (!category) continue;
+    const classification = classifyRoadmapItem(productTags);
+    if (!classification) continue;
+    const { category, matchedProduct } = classification;
 
     const createdDate = parseUtcDate(item.created);
     const modifiedDate = parseUtcDate(item.modified);
@@ -412,15 +424,13 @@ async function fetchUnifiedRoadmapUpdates(
       ? `Roadmap #${idStr} (${status}) — Target rollout: ${availability}.`
       : `Roadmap #${idStr} — Current Microsoft Roadmap status: ${status}.`;
 
-    const primaryProduct = productTags[0] ?? category;
-
     collected.push({
       id: `roadmap_${idStr}`,
       roadmapId: idStr,
       title: stripHtmlAndClean(rawTitle),
       url: `https://www.microsoft.com/en-us/microsoft-365/roadmap?id=${encodeURIComponent(idStr)}`,
       ...(item.moreInfoLink?.trim() ? { moreInfoUrl: normalizeUrl(item.moreInfoLink) } : {}),
-      source: `Microsoft Roadmap · ${primaryProduct}`,
+      source: `Microsoft Roadmap · ${matchedProduct}`,
       badgeType,
       roadmapStatus: status,
       ...(availability ? { availability } : {}),
@@ -491,25 +501,25 @@ const OFFICIAL_BLOG_RSS_FEEDS: BlogRssConfig[] = [
   {
     name: 'Microsoft Power Platform Blog',
     url: 'https://www.microsoft.com/en-us/power-platform/blog/feed/',
-    defaultCategory: 'Power Platform AI',
+    defaultCategory: 'Power Platform',
     keywordsFilter: AI_AND_COPILOT_KEYWORDS,
   },
   {
     name: 'Microsoft Power Automate Blog',
     url: 'https://www.microsoft.com/en-us/power-platform/blog/power-automate/feed/',
-    defaultCategory: 'Power Platform AI',
+    defaultCategory: 'Power Platform',
     keywordsFilter: AI_AND_COPILOT_KEYWORDS,
   },
   {
     name: 'Microsoft Power Apps Blog',
     url: 'https://www.microsoft.com/en-us/power-platform/blog/power-apps/feed/',
-    defaultCategory: 'Power Platform AI',
+    defaultCategory: 'Power Platform',
     keywordsFilter: AI_AND_COPILOT_KEYWORDS,
   },
   {
     name: 'Microsoft Dynamics 365 & Power Platform Blog',
     url: 'https://www.microsoft.com/en-us/dynamics-365/blog/feed/',
-    defaultCategory: 'Power Platform AI',
+    defaultCategory: 'Power Platform',
     keywordsFilter: ['Copilot Studio', 'Power Platform', 'Autonomous Agent', 'AI Builder'],
   },
 ];
@@ -611,7 +621,7 @@ const DIRECT_BLOG_PAGES: DirectBlogPageConfig[] = [
   {
     name: 'Power Platform IT Professionals Blog',
     url: 'https://www.microsoft.com/en-us/power-platform/blog/it-professionals/',
-    defaultCategory: 'Power Platform AI',
+    defaultCategory: 'Power Platform',
     parserType: 'microsoft-card-block',
   },
   {
@@ -839,7 +849,7 @@ async function main(): Promise<void> {
   const byCategory: Record<UpdateCategory, number> = {
     'M365 Copilot': 0,
     'Copilot Studio': 0,
-    'Power Platform AI': 0,
+    'Power Platform': 0,
   };
   const byBadge: Record<UpdateBadgeType, number> = {
     'New on Roadmap': 0,
