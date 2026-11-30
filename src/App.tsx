@@ -7,29 +7,75 @@ import { SkeletonGrid } from './components/SkeletonGrid';
 import { EmptyState } from './components/EmptyState';
 import { useRadarData } from './hooks/useRadarData';
 import {
-  FILTER_BADGE_TYPES,
-  FILTER_CATEGORIES,
-  type FilterBadgeType,
-  type FilterCategory,
+  UPDATE_BADGE_TYPES,
+  UPDATE_CATEGORIES,
+  type UpdateBadgeType,
+  type UpdateCategory,
 } from './types/radar';
+
+const THEME_STORAGE_KEY = 'copilot-ai-radar-theme';
 
 export function App() {
   const { updates, syncStatus, isLoading, error } = useRadarData();
-  const [selectedCategory, setSelectedCategory] = useState<FilterCategory>('All');
-  const [selectedBadgeType, setSelectedBadgeType] = useState<FilterBadgeType>('All Statuses');
+  const [selectedCategories, setSelectedCategories] = useState<UpdateCategory[]>([]);
+  const [selectedBadgeTypes, setSelectedBadgeTypes] = useState<UpdateBadgeType[]>([]);
   const [searchQuery, setSearchQuery] = useState<string>('');
-  const [isDark, setIsDark] = useState<boolean>(true);
+  const [isDark, setIsDark] = useState<boolean>(() => {
+    try {
+      const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+      if (saved === 'light') return false;
+      if (saved === 'dark') return true;
+    } catch {
+      // Ignore storage access errors in strict privacy modes
+    }
+    return true;
+  });
 
   useEffect(() => {
     const root = document.documentElement;
     if (isDark) {
       root.classList.add('dark');
       root.classList.remove('light');
+      document.body.classList.remove('bg-zinc-50', 'text-zinc-900');
+      document.body.classList.add('bg-zinc-950', 'text-zinc-100');
     } else {
       root.classList.remove('dark');
       root.classList.add('light');
+      document.body.classList.remove('bg-zinc-950', 'text-zinc-100');
+      document.body.classList.add('bg-zinc-50', 'text-zinc-900');
+    }
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+    } catch {
+      // Ignore storage access errors
     }
   }, [isDark]);
+
+  const handleToggleCategory = (category: UpdateCategory) => {
+    setSelectedCategories((prev) => {
+      const next = prev.includes(category)
+        ? prev.filter((c) => c !== category)
+        : [...prev, category];
+      // If every single category is manually selected, normalize cleanly back to "All" ([])
+      return next.length === UPDATE_CATEGORIES.length ? [] : next;
+    });
+  };
+
+  const handleToggleBadgeType = (badgeType: UpdateBadgeType) => {
+    setSelectedBadgeTypes((prev) => {
+      const next = prev.includes(badgeType)
+        ? prev.filter((b) => b !== badgeType)
+        : [...prev, badgeType];
+      return next.length === UPDATE_BADGE_TYPES.length ? [] : next;
+    });
+  };
+
+  const handleResetFilters = () => {
+    setSelectedCategories([]);
+    setSelectedBadgeTypes([]);
+    setSearchQuery('');
+  };
 
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
@@ -51,36 +97,34 @@ export function App() {
     });
   }, [updates, normalizedQuery]);
 
-  const categoryCounts = useMemo(() => {
+  const { totalCategoryCount, categoryCounts } = useMemo(() => {
     const base =
-      selectedBadgeType === 'All Statuses'
+      selectedBadgeTypes.length === 0
         ? searchMatchedUpdates
-        : searchMatchedUpdates.filter((u) => u.badgeType === selectedBadgeType);
+        : searchMatchedUpdates.filter((u) => selectedBadgeTypes.includes(u.badgeType));
 
-    const counts: Record<FilterCategory, number> = {
-      All: base.length,
+    const counts: Record<UpdateCategory, number> = {
       'M365 Copilot': 0,
       'Copilot Studio': 0,
       'Power Platform': 0,
     };
 
     for (const item of base) {
-      if (FILTER_CATEGORIES.includes(item.category)) {
+      if (UPDATE_CATEGORIES.includes(item.category)) {
         counts[item.category] += 1;
       }
     }
 
-    return counts;
-  }, [searchMatchedUpdates, selectedBadgeType]);
+    return { totalCategoryCount: base.length, categoryCounts: counts };
+  }, [searchMatchedUpdates, selectedBadgeTypes]);
 
-  const badgeCounts = useMemo(() => {
+  const { totalBadgeCount, badgeCounts } = useMemo(() => {
     const base =
-      selectedCategory === 'All'
+      selectedCategories.length === 0
         ? searchMatchedUpdates
-        : searchMatchedUpdates.filter((u) => u.category === selectedCategory);
+        : searchMatchedUpdates.filter((u) => selectedCategories.includes(u.category));
 
-    const counts: Record<FilterBadgeType, number> = {
-      'All Statuses': base.length,
+    const counts: Record<UpdateBadgeType, number> = {
       'New on Roadmap': 0,
       'Rolling out': 0,
       Launched: 0,
@@ -88,28 +132,23 @@ export function App() {
     };
 
     for (const item of base) {
-      if (FILTER_BADGE_TYPES.includes(item.badgeType)) {
+      if (UPDATE_BADGE_TYPES.includes(item.badgeType)) {
         counts[item.badgeType] += 1;
       }
     }
 
-    return counts;
-  }, [searchMatchedUpdates, selectedCategory]);
+    return { totalBadgeCount: base.length, badgeCounts: counts };
+  }, [searchMatchedUpdates, selectedCategories]);
 
   const visibleUpdates = useMemo(() => {
     return searchMatchedUpdates.filter((item) => {
-      const matchesCat = selectedCategory === 'All' || item.category === selectedCategory;
+      const matchesCat =
+        selectedCategories.length === 0 || selectedCategories.includes(item.category);
       const matchesBadge =
-        selectedBadgeType === 'All Statuses' || item.badgeType === selectedBadgeType;
+        selectedBadgeTypes.length === 0 || selectedBadgeTypes.includes(item.badgeType);
       return matchesCat && matchesBadge;
     });
-  }, [searchMatchedUpdates, selectedCategory, selectedBadgeType]);
-
-  const handleResetFilters = () => {
-    setSelectedCategory('All');
-    setSelectedBadgeType('All Statuses');
-    setSearchQuery('');
-  };
+  }, [searchMatchedUpdates, selectedCategories, selectedBadgeTypes]);
 
   return (
     <div className="min-h-screen flex flex-col bg-zinc-50 dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 bg-radar-grid transition-colors">
@@ -121,13 +160,18 @@ export function App() {
       />
 
       <ControlsBar
-        selectedCategory={selectedCategory}
-        onSelectCategory={setSelectedCategory}
-        selectedBadgeType={selectedBadgeType}
-        onSelectBadgeType={setSelectedBadgeType}
+        selectedCategories={selectedCategories}
+        onToggleCategory={handleToggleCategory}
+        onClearCategories={() => setSelectedCategories([])}
+        selectedBadgeTypes={selectedBadgeTypes}
+        onToggleBadgeType={handleToggleBadgeType}
+        onClearBadgeTypes={() => setSelectedBadgeTypes([])}
         searchQuery={searchQuery}
         onSearchChange={setSearchQuery}
+        onResetAll={handleResetFilters}
+        totalCategoryCount={totalCategoryCount}
         categoryCounts={categoryCounts}
+        totalBadgeCount={totalBadgeCount}
         badgeCounts={badgeCounts}
       />
 
@@ -150,7 +194,8 @@ export function App() {
         ) : visibleUpdates.length === 0 ? (
           <EmptyState
             totalStoredCount={updates.length}
-            selectedCategory={selectedCategory}
+            selectedCategories={selectedCategories}
+            selectedBadgeTypes={selectedBadgeTypes}
             searchQuery={searchQuery}
             onResetFilters={handleResetFilters}
           />
@@ -166,7 +211,7 @@ export function App() {
       <footer className="border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white/60 dark:bg-zinc-950/60 py-5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500 dark:text-zinc-500">
           <span>
-            Copilot &amp; Power Platform AI Radar · Unified Microsoft Roadmap &amp; Official Blogs (\$0.00)
+            Copilot &amp; Power Platform AI Radar · Official Microsoft Roadmap &amp; Blogs (\$0.00)
           </span>
           <span className="font-mono">
             Strict 14-Day Rolling Sync (0 8 */14 * *) · Zero API Keys Required

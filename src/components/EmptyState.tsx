@@ -1,20 +1,25 @@
 import { SearchX, RotateCcw, Terminal } from 'lucide-react';
-import type { FilterCategory } from '../types/radar';
+import type { UpdateBadgeType, UpdateCategory } from '../types/radar';
 
 interface EmptyStateProps {
   totalStoredCount: number;
-  selectedCategory: FilterCategory;
+  selectedCategories: UpdateCategory[];
+  selectedBadgeTypes: UpdateBadgeType[];
   searchQuery: string;
   onResetFilters: () => void;
 }
 
 export function EmptyState({
   totalStoredCount,
-  selectedCategory,
+  selectedCategories,
+  selectedBadgeTypes,
   searchQuery,
   onResetFilters,
 }: EmptyStateProps) {
-  const hasActiveFilters = selectedCategory !== 'All' || searchQuery.trim().length > 0;
+  const hasActiveFilters =
+    selectedCategories.length > 0 ||
+    selectedBadgeTypes.length > 0 ||
+    searchQuery.trim().length > 0;
 
   if (totalStoredCount === 0 && !hasActiveFilters) {
     return (
@@ -30,7 +35,7 @@ export function EmptyState({
           <code className="rounded bg-zinc-200/70 dark:bg-zinc-800 px-1.5 py-0.5 font-mono text-xs">
             npm run sync
           </code>{' '}
-          of start de GitHub Action om de officiële Microsoft RSS- en Learn-updates op te halen.
+          of start de GitHub Action om de officiële Microsoft Roadmap- en Blog-updates op te halen.
         </p>
       </div>
     );
@@ -45,16 +50,11 @@ export function EmptyState({
         Geen updates gevonden
       </h3>
       <p className="mt-1.5 text-sm text-zinc-600 dark:text-zinc-400">
-        Geen resultaten binnen{' '}
-        {selectedCategory !== 'All' ? (
-          <span className="font-medium text-zinc-900 dark:text-zinc-200">{selectedCategory}</span>
-        ) : (
-          'alle categorieën'
-        )}
+        Geen resultaten voor de geselecteerde combinatie van filters
         {searchQuery.trim() ? (
           <>
             {' '}
-            voor <span className="font-mono text-xs">"{searchQuery.trim()}"</span>
+            en zoekterm <span className="font-mono text-xs">"{searchQuery.trim()}"</span>
           </>
         ) : null}
         .

@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Enable class-based dark/light switching in Tailwind CSS v4 */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
@@ -17,13 +20,12 @@
 .bg-radar-grid {
   background-size: 40px 40px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-.light .bg-radar-grid {
-  background-image:
     linear-gradient(to right, rgba(24, 24, 27, 0.045) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(24, 24, 27, 0.045) 1px, transparent 1px);
 }
 
+.dark .bg-radar-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+}

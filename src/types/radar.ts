@@ -6,18 +6,13 @@ export type UpdateBadgeType =
   | 'Launched'
   | 'Official Blog';
 
-export type FilterCategory = 'All' | UpdateCategory;
-export type FilterBadgeType = 'All Statuses' | UpdateBadgeType;
-
-export const FILTER_CATEGORIES: readonly FilterCategory[] = [
-  'All',
+export const UPDATE_CATEGORIES: readonly UpdateCategory[] = [
   'M365 Copilot',
   'Copilot Studio',
   'Power Platform',
 ] as const;
 
-export const FILTER_BADGE_TYPES: readonly FilterBadgeType[] = [
-  'All Statuses',
+export const UPDATE_BADGE_TYPES: readonly UpdateBadgeType[] = [
   'New on Roadmap',
   'Rolling out',
   'Launched',

@@ -10,44 +10,48 @@ import {
   Rocket,
   CheckCircle2,
   Newspaper,
+  Check,
+  RotateCcw,
 } from 'lucide-react';
 import {
-  FILTER_BADGE_TYPES,
-  FILTER_CATEGORIES,
-  type FilterBadgeType,
-  type FilterCategory,
+  UPDATE_BADGE_TYPES,
+  UPDATE_CATEGORIES,
+  type UpdateBadgeType,
+  type UpdateCategory,
 } from '../types/radar';
 
 interface ControlsBarProps {
-  selectedCategory: FilterCategory;
-  onSelectCategory: (category: FilterCategory) => void;
-  selectedBadgeType: FilterBadgeType;
-  onSelectBadgeType: (badgeType: FilterBadgeType) => void;
+  selectedCategories: UpdateCategory[];
+  onToggleCategory: (category: UpdateCategory) => void;
+  onClearCategories: () => void;
+  selectedBadgeTypes: UpdateBadgeType[];
+  onToggleBadgeType: (badgeType: UpdateBadgeType) => void;
+  onClearBadgeTypes: () => void;
   searchQuery: string;
   onSearchChange: (query: string) => void;
-  categoryCounts: Record<FilterCategory, number>;
-  badgeCounts: Record<FilterBadgeType, number>;
+  onResetAll: () => void;
+  totalCategoryCount: number;
+  categoryCounts: Record<UpdateCategory, number>;
+  totalBadgeCount: number;
+  badgeCounts: Record<UpdateBadgeType, number>;
 }
 
-const CATEGORY_ICONS: Record<FilterCategory, React.ComponentType<{ className?: string }>> = {
-  All: Layers,
+const CATEGORY_ICONS: Record<UpdateCategory, React.ComponentType<{ className?: string }>> = {
   'M365 Copilot': Sparkles,
   'Copilot Studio': Bot,
   'Power Platform': Cpu,
 };
 
-const ACTIVE_PILL_STYLES: Record<FilterCategory, string> = {
-  All: 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-100 shadow-xs',
+const ACTIVE_PILL_STYLES: Record<UpdateCategory, string> = {
   'M365 Copilot':
-    'bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-200 dark:border-indigo-500/50',
+    'bg-indigo-600 text-white border-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-200 dark:border-indigo-500/60 shadow-2xs',
   'Copilot Studio':
-    'bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-500/50',
+    'bg-emerald-600 text-white border-emerald-600 dark:bg-emerald-500/20 dark:text-emerald-200 dark:border-emerald-500/60 shadow-2xs',
   'Power Platform':
-    'bg-sky-600 text-white border-sky-600 dark:bg-sky-500/20 dark:text-sky-200 dark:border-sky-500/50',
+    'bg-sky-600 text-white border-sky-600 dark:bg-sky-500/20 dark:text-sky-200 dark:border-sky-500/60 shadow-2xs',
 };
 
-const BADGE_FILTER_ICONS: Record<FilterBadgeType, React.ComponentType<{ className?: string }> | null> = {
-  'All Statuses': null,
+const BADGE_FILTER_ICONS: Record<UpdateBadgeType, React.ComponentType<{ className?: string }>> = {
   'New on Roadmap': PlusCircle,
   'Rolling out': Rocket,
   Launched: CheckCircle2,
@@ -55,13 +59,18 @@ const BADGE_FILTER_ICONS: Record<FilterBadgeType, React.ComponentType<{ classNam
 };
 
 export function ControlsBar({
-  selectedCategory,
-  onSelectCategory,
-  selectedBadgeType,
-  onSelectBadgeType,
+  selectedCategories,
+  onToggleCategory,
+  onClearCategories,
+  selectedBadgeTypes,
+  onToggleBadgeType,
+  onClearBadgeTypes,
   searchQuery,
   onSearchChange,
+  onResetAll,
+  totalCategoryCount,
   categoryCounts,
+  totalBadgeCount,
   badgeCounts,
 }: ControlsBarProps) {
   const inputRef = useRef<HTMLInputElement>(null);
@@ -84,6 +93,11 @@ export function ControlsBar({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  const isAllCategories = selectedCategories.length === 0;
+  const isAllBadges = selectedBadgeTypes.length === 0;
+  const hasAnyActiveFilter =
+    !isAllCategories || !isAllBadges || searchQuery.trim().length > 0;
+
   return (
     <section
       aria-label="Filter and search updates"
@@ -91,35 +105,62 @@ export function ControlsBar({
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-3.5 space-y-2.5">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {/* Primary Product Domain Pills */}
+          {/* Multi-Select Product Category Pills */}
           <div
-            role="tablist"
-            aria-label="Product categories"
+            role="group"
+            aria-label="Filter by one or more product categories"
             className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 no-scrollbar"
           >
-            {FILTER_CATEGORIES.map((category) => {
+            <button
+              type="button"
+              aria-pressed={isAllCategories}
+              onClick={onClearCategories}
+              className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
+                isAllCategories
+                  ? 'bg-zinc-900 text-white border-zinc-900 dark:bg-zinc-100 dark:text-zinc-950 dark:border-zinc-100 shadow-xs'
+                  : 'border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700'
+              }`}
+            >
+              <Layers className="h-3.5 w-3.5 opacity-85" />
+              <span>All</span>
+              <span
+                className={`ml-0.5 rounded-md px-1.5 py-0.2 font-mono text-[11px] ${
+                  isAllCategories
+                    ? 'bg-white/20 dark:bg-black/15 text-current'
+                    : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400'
+                }`}
+              >
+                {totalCategoryCount}
+              </span>
+            </button>
+
+            {UPDATE_CATEGORIES.map((category) => {
               const Icon = CATEGORY_ICONS[category];
-              const isActive = selectedCategory === category;
+              const isSelected = selectedCategories.includes(category);
               const count = categoryCounts[category] ?? 0;
 
               return (
                 <button
                   key={category}
-                  role="tab"
-                  aria-selected={isActive}
                   type="button"
-                  onClick={() => onSelectCategory(category)}
+                  aria-pressed={isSelected}
+                  onClick={() => onToggleCategory(category)}
+                  title="Click to toggle (multi-select supported)"
                   className={`group inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-3 py-1.5 text-xs font-medium transition-all cursor-pointer ${
-                    isActive
+                    isSelected
                       ? ACTIVE_PILL_STYLES[category]
                       : 'border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200 hover:border-zinc-300 dark:hover:border-zinc-700'
                   }`}
                 >
-                  <Icon className="h-3.5 w-3.5 opacity-85" />
+                  {isSelected ? (
+                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
+                  ) : (
+                    <Icon className="h-3.5 w-3.5 opacity-85" />
+                  )}
                   <span>{category}</span>
                   <span
                     className={`ml-0.5 rounded-md px-1.5 py-0.2 font-mono text-[11px] ${
-                      isActive
+                      isSelected
                         ? 'bg-black/15 dark:bg-white/15 text-current'
                         : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-500 dark:text-zinc-400'
                     }`}
@@ -160,33 +201,71 @@ export function ControlsBar({
           </div>
         </div>
 
-        {/* Secondary Lifecycle Status Filter Row */}
-        <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
-          <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 mr-1 shrink-0">
-            Lifecycle:
-          </span>
-          {FILTER_BADGE_TYPES.map((badge) => {
-            const Icon = BADGE_FILTER_ICONS[badge];
-            const isActive = selectedBadgeType === badge;
-            const count = badgeCounts[badge] ?? 0;
+        {/* Multi-Select Lifecycle Status Filter Row + Clear All */}
+        <div className="flex items-center justify-between gap-2 pt-0.5">
+          <div
+            role="group"
+            aria-label="Filter by one or more lifecycle statuses"
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar"
+          >
+            <span className="text-[11px] font-medium text-zinc-400 dark:text-zinc-500 mr-1 shrink-0">
+              Lifecycle:
+            </span>
 
-            return (
-              <button
-                key={badge}
-                type="button"
-                onClick={() => onSelectBadgeType(badge)}
-                className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
-                  isActive
-                    ? 'border-indigo-500/50 bg-indigo-500/15 text-indigo-700 dark:text-indigo-200'
-                    : 'border-transparent bg-zinc-200/50 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
-                }`}
-              >
-                {Icon && <Icon className="h-3 w-3" />}
-                <span>{badge}</span>
-                <span className="font-mono text-[10px] opacity-70">({count})</span>
-              </button>
-            );
-          })}
+            <button
+              type="button"
+              aria-pressed={isAllBadges}
+              onClick={onClearBadgeTypes}
+              className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+                isAllBadges
+                  ? 'border-indigo-500/50 bg-indigo-500/15 text-indigo-700 dark:text-indigo-200'
+                  : 'border-transparent bg-zinc-200/60 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+              }`}
+            >
+              <span>All Statuses</span>
+              <span className="font-mono text-[10px] opacity-70">({totalBadgeCount})</span>
+            </button>
+
+            {UPDATE_BADGE_TYPES.map((badge) => {
+              const Icon = BADGE_FILTER_ICONS[badge];
+              const isSelected = selectedBadgeTypes.includes(badge);
+              const count = badgeCounts[badge] ?? 0;
+
+              return (
+                <button
+                  key={badge}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => onToggleBadgeType(badge)}
+                  title="Click to toggle (multi-select supported)"
+                  className={`inline-flex shrink-0 items-center gap-1 rounded-md border px-2.5 py-1 text-[11px] font-medium transition cursor-pointer ${
+                    isSelected
+                      ? 'border-indigo-500/50 bg-indigo-500/15 text-indigo-700 dark:text-indigo-200'
+                      : 'border-transparent bg-zinc-200/60 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                  }`}
+                >
+                  {isSelected ? (
+                    <Check className="h-3 w-3 stroke-[2.5]" />
+                  ) : (
+                    <Icon className="h-3 w-3" />
+                  )}
+                  <span>{badge}</span>
+                  <span className="font-mono text-[10px] opacity-70">({count})</span>
+                </button>
+              );
+            })}
+          </div>
+
+          {hasAnyActiveFilter && (
+            <button
+              type="button"
+              onClick={onResetAll}
+              className="inline-flex shrink-0 items-center gap-1 rounded-md px-2 py-1 text-[11px] font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition cursor-pointer"
+            >
+              <RotateCcw className="h-3 w-3" />
+              <span>Reset</span>
+            </button>
+          )}
         </div>
       </div>
     </section>
