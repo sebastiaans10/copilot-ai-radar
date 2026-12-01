@@ -1,10 +1,135 @@
 {
-  "lastRefreshedAt": "2026-11-30T07:29:03.572Z",
-  "windowStartAt": "2026-11-16T07:29:03.572Z",
-  "windowEndAt": "2026-11-30T07:29:03.572Z",
+  "lastRefreshedAt": "2026-12-01T08:24:14.001Z",
+  "windowStartAt": "2026-11-17T08:24:14.001Z",
+  "windowEndAt": "2026-12-01T08:24:14.001Z",
   "lookbackDays": 14,
-  "itemsSynced": 51,
+  "itemsSynced": 56,
   "updates": [
+    {
+      "id": "roadmap_581795",
+      "roadmapId": "581795",
+      "title": "Microsoft Copilot (Microsoft 365): Customize copy behavior on Copilot",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=581795",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "GA: December CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-30T23:56:15.000Z",
+      "summary": [
+        "Customize how citations are copied Choose whether citations are included when you copy a Copilot response.",
+        "Keep Copy with sources turned on to include citations with your copied content, making it easier to preserve and reference the original sources."
+      ]
+    },
+    {
+      "id": "roadmap_581789",
+      "roadmapId": "581789",
+      "title": "Power Automate: Find UI elements visually with computer vision in desktop flows",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=581789",
+      "source": "Microsoft Roadmap · Power Automate",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: January CY2027 · GA: March CY2027",
+      "category": "Power Platform",
+      "publishedAt": "2026-11-30T23:56:15.000Z",
+      "summary": [
+        "Power Automate for desktop brings computer vision to UI automation.",
+        "Desktop flows can now see the screen the way a person does."
+      ]
+    },
+    {
+      "id": "roadmap_581788",
+      "roadmapId": "581788",
+      "title": "Power Automate: Automatically create and maintain tests for desktop flows with AI assisted testing",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=581788",
+      "source": "Microsoft Roadmap · Power Automate",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: January CY2027 · GA: May CY2027",
+      "category": "Power Platform",
+      "publishedAt": "2026-11-30T23:56:15.000Z",
+      "summary": [
+        "The AI assisted testing feature automatically creates test cases for desktop flows in Power Automate for desktop.",
+        "As makers create new flows or change their flows, AI monitors the flow and either creates new tests or updates existing tests to keep them in line with the latest logic without manual upkeep."
+      ]
+    },
+    {
+      "id": "roadmap_581787",
+      "roadmapId": "581787",
+      "title": "Power Automate: Get help while you build desktop flows with AI assisted authoring",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=581787",
+      "source": "Microsoft Roadmap · Power Automate",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "Preview: January CY2027 · GA: April CY2027",
+      "category": "Power Platform",
+      "publishedAt": "2026-11-30T23:56:15.000Z",
+      "summary": [
+        "AI-assisted authoring works alongside makers as they build desktop flows.",
+        "It points out issues early and explains errors, design problems, and rule violations in plain language, then guides makers step-by-step to fix them."
+      ]
+    },
+    {
+      "id": "roadmap_581736",
+      "roadmapId": "581736",
+      "title": "Microsoft Copilot (Microsoft 365): Enhanced prompt categories for Microsoft 365 Copilot",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=581736",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "New on Roadmap",
+      "roadmapStatus": "In development",
+      "availability": "GA: December CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-30T23:56:15.000Z",
+      "summary": [
+        "Enhanced prompt categories provide a detailed view of Copilot Chat usage by users with a Microsoft 365 Copilot license.",
+        "Copilot Chat prompts are classified into 13 categories and 41 subcategories, which show how users apply Copilot Chat in their work."
+      ]
+    },
+    {
+      "id": "roadmap_578864",
+      "roadmapId": "578864",
+      "title": "Microsoft 365 Copilot (Microsoft 365): Accounting skills",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=578864",
+      "source": "Microsoft Roadmap · Microsoft Copilot (Microsoft 365)",
+      "badgeType": "Launched",
+      "roadmapStatus": "Launched",
+      "availability": "Preview: October CY2026 · GA: November CY2026",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-30T23:56:15.000Z",
+      "summary": [
+        "Streamline corporate accounting work New accounting capabilities in Excel and Cowork help accountants spend less time on repetitive, manual tasks in the places they already work, including: •…",
+        "Prepare journal entries faster: Draft accruals, reclassifications, allocations, reversals, and recurring entries, with checks for required inputs and balanced entries."
+      ]
+    },
+    {
+      "id": "roadmap_574104",
+      "roadmapId": "574104",
+      "title": "Power Apps: Manage model-driven app AI features from consolidated settings",
+      "url": "https://www.microsoft.com/en-us/microsoft-365/roadmap?id=574104",
+      "source": "Microsoft Roadmap · Power Apps",
+      "badgeType": "Rolling out",
+      "roadmapStatus": "Rolling out",
+      "availability": "GA: October CY2026",
+      "category": "Power Platform",
+      "publishedAt": "2026-11-30T23:56:15.000Z",
+      "summary": [
+        "Consolidated AI settings make it easier for makers and admins to find and manage AI capabilities for model-driven apps across two complementary surfaces.",
+        "In Maker Studio, the Settings dialog in the model app form designer adds a new top-level Copilot and AI tab."
+      ]
+    },
+    {
+      "id": "blog_57d9ffa1bc9271f8",
+      "title": "What’s New in Microsoft Copilot | November 2026",
+      "url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/what%E2%80%99s-new-in-microsoft-copilot--november-2026/4576395",
+      "source": "Microsoft Copilot Blog (Tech Community)",
+      "badgeType": "Official Blog",
+      "category": "M365 Copilot",
+      "publishedAt": "2026-11-30T07:30:00.000Z",
+      "summary": [
+        "Published on Microsoft Copilot Blog (Tech Community): \"What’s New in Microsoft Copilot | November 2026\".",
+        "Open the official Microsoft Tech Community article for full release notes, demos, and rollout details."
+      ]
+    },
     {
       "id": "roadmap_581895",
       "roadmapId": "581895",
@@ -739,45 +864,6 @@
       "summary": [
         "Every organization runs on its people—who they are, how teams are structured, what skills they bring, and how work flows between them.",
         "Yet when people ask AI about their organization, the answers can fall short when relying on generic knowledge or an incomplete view from limited people data quality and context."
-      ]
-    },
-    {
-      "id": "blog_54339999c75506eb",
-      "title": "Plugins at Microsoft Ignite 2026",
-      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/plugins-at-microsoft-ignite-2026/ba-p/4569951",
-      "source": "Microsoft Copilot Blog (Tech Community)",
-      "badgeType": "Official Blog",
-      "category": "M365 Copilot",
-      "publishedAt": "2026-11-16T21:44:43.000Z",
-      "summary": [
-        "Plugins are becoming a common way across the industry to bring reusable AI capabilities together, and they’re central to how users extend Microsoft Copilot.",
-        "By bringing skills, tools, and agents into a connected offering, plugins help users complete more workflows in the context of the apps and experiences they already use."
-      ]
-    },
-    {
-      "id": "blog_b10060fa90494b5d",
-      "title": "FinanceBench: The loop that continually improves Copilot in Excel for Finance work",
-      "url": "https://techcommunity.microsoft.com/t5/microsoft-copilot-blog/financebench-the-loop-that-continually-improves-copilot-in-excel/ba-p/4573279",
-      "source": "Microsoft Copilot Blog (Tech Community)",
-      "badgeType": "Official Blog",
-      "category": "M365 Copilot",
-      "publishedAt": "2026-11-16T17:29:58.000Z",
-      "summary": [
-        "Welcome to “Raising the Bar,” a new series exploring how rigorous evaluation helps us continuously improve Microsoft Copilot.",
-        "We’re kicking off with a deep dive into FinanceBench and the loop behind it: learning from real finance work, building representative evaluations, measuring quality reliably, and using the…"
-      ]
-    },
-    {
-      "id": "blog_dcbb348765430aac",
-      "title": "What AI at work really costs",
-      "url": "https://www.microsoft.com/en-us/copilot/blog/2026/11/16/what-ai-at-work-really-costs/",
-      "source": "Microsoft Copilot Official Blog",
-      "badgeType": "Official Blog",
-      "category": "M365 Copilot",
-      "publishedAt": "2026-11-16T16:00:00.000Z",
-      "summary": [
-        "Official Microsoft release update.",
-        "Official Microsoft blog article published on Microsoft Copilot Official Blog."
       ]
     }
   ]

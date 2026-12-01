@@ -214,7 +214,7 @@ export function App() {
             Copilot &amp; Power Platform AI Radar · Official Microsoft Roadmap &amp; Blogs (\$0.00)
           </span>
           <span className="font-mono">
-            Strict 14-Day Rolling Sync (0 8 */14 * *) · Zero API Keys Required
+            Auto-Sync: 1st &amp; 15th at 08:23 CET · Zero API Keys Required
           </span>
         </div>
       </footer>
